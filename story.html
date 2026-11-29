@@ -38,6 +38,14 @@ body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-se
 .st-yes{fill:var(--accent)}
 .st-no{fill:light-dark(#e9a582,#b8673f)}
 .st-unk{fill:light-dark(#cfd8d3,#2c4337)}
+.lud-dot{fill:var(--accent)}
+.xl.ready .ln-ai,.xl.ready .ln-excel{stroke-dasharray:1;stroke-dashoffset:1}
+.xl.ready .xl-lab{opacity:0}
+.xl.go .ln-ai,.xl.go .ln-excel{animation:xldraw 3.6s ease-in-out forwards}
+.xl.go .xl-lab{animation:xlfade .5s 3.3s forwards}
+@keyframes xldraw{to{stroke-dashoffset:0}}
+@keyframes xlfade{to{opacity:1}}
+.replay{font:500 14px Inter,sans-serif;margin-left:8px;padding:4px 12px;border-radius:16px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
 </style>
 </head>
 <body>
@@ -51,6 +59,23 @@ body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-se
 
   <h3>I was working on becoming a Luddite</h3>
   <p>For about 30 years I didn't learn anything new in technology. Excel and an HP-12C got me through college and a career in finance, and I saw no reason to add to the list. I was well on my way to becoming a bona fide Luddite. When I was working in banking, I'd tell the analysts that I had uninstalled Excel from my computer, so they'd have to print everything out for me to review. I didn't want to change jobs, partly because then I'd have to learn a new email system.</p>
+  <figure class="lanes">
+    <svg id="luddite" viewBox="0 0 680 270" role="img" aria-labelledby="lud-t lud-d">
+      <title id="lud-t">Forty years between new tech skills</title>
+      <desc id="lud-d">A timeline from 1980 to now. One dot for learning Excel, about 40 years ago, then decades with nothing new, then a tall column of dots for the new things learned in 2024 to 2026.</desc>
+      <line class="ln-axis" x1="40" y1="236" x2="640" y2="236"/>
+      <circle class="lud-dot" cx="117" cy="229" r="3.2"/>
+      <text class="ln-b" x="117" y="210" text-anchor="middle">Excel, ~40 years ago</text>
+      <text class="ln-s" x="360" y="222" text-anchor="middle">Decades of nothing new</text>
+      <g id="lud-col"></g>
+      <text class="ln-b" id="lud-lab" x="596" y="64" text-anchor="end">53 new things, 2024–26</text>
+      <line class="ln-axis" x1="168" y1="232" x2="168" y2="240"/><text class="ln-s" x="168" y="258" text-anchor="middle">1990</text>
+      <line class="ln-axis" x1="296" y1="232" x2="296" y2="240"/><text class="ln-s" x="296" y="258" text-anchor="middle">2000</text>
+      <line class="ln-axis" x1="423" y1="232" x2="423" y2="240"/><text class="ln-s" x="423" y="258" text-anchor="middle">2010</text>
+      <line class="ln-axis" x1="551" y1="232" x2="551" y2="240"/><text class="ln-s" x="551" y="258" text-anchor="middle">2020</text>
+    </svg>
+    <figcaption>Each dot is one new tech skill or tool. Dates are rough.</figcaption>
+  </figure>
   <p>At USAID, the only thing I used AI for was making up funny movie plots and trading them with two colleagues by email.</p>
   <p>Then I spent fifteen months changing jobs.</p>
 
@@ -139,19 +164,19 @@ body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-se
   <p>AI is life-changing. It's super impressive, but once you're impressed, your expectations go up, and when it lets you down, you fall harder. On top of that, AI will tell you it can do things it can't, or even pretend it's doing them. It's like being in a relationship with someone who gaslights you.</p>
   <p>As far as I can remember, Excel has never disappointed me. It also never took me as high as AI has. But the higher AI takes you, the more pissed off you get when something goes wrong.</p>
   <figure class="lanes">
-    <svg viewBox="0 0 680 280" role="img" aria-labelledby="xl-t xl-d">
+    <svg class="xl" id="xl" viewBox="0 0 680 280" role="img" aria-labelledby="xl-t xl-d">
       <title id="xl-t">Excel versus AI: how it felt</title>
       <desc id="xl-d">A sketch, not data. Excel is a flat, steady line slightly above the middle. AI swings in waves that grow larger, peaking far above Excel and dropping far below it, ending at a low point.</desc>
       <text class="ln-s" x="0" y="30">Impressed</text>
       <text class="ln-s" x="0" y="250">Pissed off</text>
       <line class="ln-rule" x1="100" y1="14" x2="100" y2="258"/>
-      <line class="ln-excel" x1="100" y1="125" x2="590" y2="125"/>
-      <path class="ln-ai" d="M100 150 C130 150,140 70,170 70 S215 210,245 210 S290 45,330 45 S380 235,410 235 S460 30,500 30 S560 245,590 245"/>
-      <text class="ln-t" x="602" y="130">Excel</text>
-      <text class="ln-t" x="602" y="250">AI</text>
+      <line class="ln-excel" pathLength="1" x1="100" y1="125" x2="590" y2="125"/>
+      <path class="ln-ai" pathLength="1" d="M100 150 C130 150,140 70,170 70 S215 210,245 210 S290 45,330 45 S380 235,410 235 S460 30,500 30 S560 245,590 245"/>
+      <text class="ln-t xl-lab" x="602" y="130">Excel</text>
+      <text class="ln-t xl-lab" x="602" y="250">AI</text>
       <text class="ln-s" x="345" y="275" text-anchor="middle">Time →</text>
     </svg>
-    <figcaption>Not to scale. Just how it felt.</figcaption>
+    <figcaption>Not to scale. Just how it felt.<button class="replay" id="xl-replay" type="button" hidden>Replay</button></figcaption>
   </figure>
   <p>Years ago, a therapist told me to get out of unhealthy relationships. Is this a relationship you have a choice about?</p>
 
@@ -191,11 +216,27 @@ body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-se
     });
     svg.appendChild(el('text', {class: 'ln-s', x: X0, y: 140}, total + ' projects'));
   }
+  function luddite(n){
+    const g = document.getElementById('lud-col'); if (!g) return;
+    for (let i = 0; i < n; i++) g.appendChild(el('circle', {class: 'lud-dot', cx: 607 + (i % 2) * 8, cy: 229 - Math.floor(i / 2) * 6.4, r: 3.2}));
+    const lab = document.getElementById('lud-lab');
+    lab.textContent = n + ' new things, 2024–26';
+    lab.setAttribute('y', Math.max(20, 229 - Math.floor((n - 1) / 2) * 6.4 + 4));
+  }
   fetch('learning.html').then(r => r.text()).then(html => {
     const m = html.match(/const DATA = (\[.*?\]);\n/s);
-    const c = {}; JSON.parse(m[1]).forEach(x => { c[x.kept] = (c[x.kept] || 0) + 1; });
-    draw(c);
-  }).catch(() => draw(FALLBACK));
+    const data = JSON.parse(m[1]);
+    const c = {}; data.forEach(x => { c[x.kept] = (c[x.kept] || 0) + 1; });
+    draw(c); luddite(data.length);
+  }).catch(() => { draw(FALLBACK); luddite(53); });
+  const xl = document.getElementById('xl');
+  if (xl && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    xl.classList.add('ready');
+    const play = () => { xl.classList.remove('go'); void xl.getBoundingClientRect(); xl.classList.add('go'); };
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { play(); io.disconnect(); } }, {threshold: 0.5});
+    io.observe(xl);
+    const b = document.getElementById('xl-replay'); b.hidden = false; b.addEventListener('click', play);
+  }
 })();
 </script>
 </body>
