@@ -68,7 +68,7 @@ body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-se
       <text class="ln-b" x="117" y="210" text-anchor="middle">Excel, ~40 years ago</text>
       <text class="ln-s" x="360" y="222" text-anchor="middle">Decades of nothing new</text>
       <g id="lud-col"></g>
-      <text class="ln-b" id="lud-lab" x="596" y="64" text-anchor="end">53 new things, 2024–26</text>
+      <text class="ln-b" id="lud-lab" x="596" y="64" text-anchor="end">54 new things, 2024–26</text>
       <line class="ln-axis" x1="168" y1="232" x2="168" y2="240"/><text class="ln-s" x="168" y="258" text-anchor="middle">1990</text>
       <line class="ln-axis" x1="296" y1="232" x2="296" y2="240"/><text class="ln-s" x="296" y="258" text-anchor="middle">2000</text>
       <line class="ln-axis" x1="423" y1="232" x2="423" y2="240"/><text class="ln-s" x="423" y="258" text-anchor="middle">2010</text>
@@ -199,7 +199,7 @@ body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-se
 <script>
 (function(){
   const ORDER = [['Still use','Still use','st-yes'],['Sometimes','Sometimes','st-yes'],['Once was enough','Once was enough','st-no'],['Dropped','Dropped','st-no'],['Too soon','Too soon','st-unk'],['?','Not sure yet','st-unk']];
-  const FALLBACK = {'Still use':18,'Sometimes':4,'Once was enough':10,'Dropped':9,'Too soon':5,'?':7};
+  const FALLBACK = {'Still use':18,'Sometimes':5,'Once was enough':10,'Dropped':9,'Too soon':5,'?':7};
   const NS = 'http://www.w3.org/2000/svg';
   function el(tag, attrs, text){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; return e; }
   function draw(c){
@@ -228,7 +228,7 @@ body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-se
     const data = JSON.parse(m[1]);
     const c = {}; data.forEach(x => { c[x.kept] = (c[x.kept] || 0) + 1; });
     draw(c); luddite(data.length);
-  }).catch(() => { draw(FALLBACK); luddite(53); });
+  }).catch(() => { draw(FALLBACK); luddite(54); });
   const xl = document.getElementById('xl');
   if (xl && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     xl.classList.add('ready');
