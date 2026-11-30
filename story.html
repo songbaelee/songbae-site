@@ -51,7 +51,7 @@ body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-se
 <body>
 <header class="top"><div class="in">
   <p class="kicker">Upskilling in my 50s, when I thought I'd be coasting into retirement</p>
-  <p><a href="learning.html">See all 45 projects as cards</a> · <a href="milestones.html">Milestones</a></p>
+  <p><a href="learning.html">See all the cards</a> · <a href="milestones.html">Milestones</a></p>
 </div></header>
 <main class="story" aria-labelledby="story-h">
   <p class="draft">Rough draft, Nov 2026</p>
@@ -214,7 +214,7 @@ body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-se
       svg.appendChild(el('text', {class: 'ln-b', x: x + w / 2, y: above ? 40 : 112, 'text-anchor': 'middle'}, o[1] + ' · ' + n));
       x += w; i++;
     });
-    svg.appendChild(el('text', {class: 'ln-s', x: X0, y: 140}, total + ' projects'));
+    svg.appendChild(el('text', {class: 'ln-s', x: X0, y: 140}, total + ' things learned'));
   }
   function luddite(n){
     const g = document.getElementById('lud-col'); if (!g) return;
