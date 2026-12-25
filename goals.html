@@ -35,6 +35,8 @@ td{font-variant-numeric:tabular-nums}
 ol,ul{margin:0;padding-left:22px}li{margin:4px 0}
 p{margin:8px 0}
 input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);vertical-align:-4px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 40px}
+.pair .log th:last-child,.pair .log td:last-child{width:40%}
 .log th,.log td{white-space:nowrap}
 .log th:last-child,.log td:last-child{width:22%}
 @media print{
@@ -46,6 +48,7 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
  .sheet+.sheet{break-before:page}
  body[data-only] .sheet:not(.only){display:none}
  body[data-only] .sheet.only{break-before:auto}
+ .pair{grid-template-columns:1fr 1fr;gap:0 30pt}
  .note{font-size:9.5pt;line-height:1.25;margin:0}
  button{display:none}.head{margin-bottom:8pt}li{margin:1pt 0}
  h1,h2{font-size:24pt}h3{font-size:12.5pt;margin:7pt 0 2pt}
@@ -66,7 +69,7 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
   <thead><tr><th>Goal</th><th>2026</th><th>2027</th></tr></thead>
   <tbody>
   <tr><td><a href="#run">Run a 5K</a></td><td>29:31 at Wheaton in October 2026, goal met</td><td>Under 29:30 at Cabin John in May 2027<br>Under 27:10 at Wheaton in October 2027</td></tr>
-  <tr class="todo"><td>Handstand</td><td>To review</td><td>To decide</td></tr>
+  <tr><td><a href="#hand">Freestanding handstand</a></td><td>1 minute against the wall, no freestanding hold yet</td><td>10 seconds freestanding by December 31, 2027</td></tr>
   <tr class="todo"><td>Juggle a soccer ball 20 times</td><td>To review</td><td>To decide</td></tr>
   <tr class="todo"><td>Rubik's Cube</td><td>To review</td><td>To decide</td></tr>
   <tr class="todo"><td>"Autumn Leaves" on bass</td><td>To review</td><td>To decide</td></tr>
@@ -103,6 +106,37 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
  <h3>How the heart rates were worked out</h3>
  <p class="note">Estimated maximum heart rate is 208 minus 0.7 times age, which gives about 168. The easy run uses 64 to 76% of that (108 to 128), the CDC range for moderate activity. The April rounds use 77 to 93% (129 to 156), the CDC range for vigorous activity. Sprints have no target because heart rate lags behind effort in 30-second bursts. These are estimates, so on easy runs, being able to talk matters more than the number.</p>
 </div></section>
+
+<section class="sheet" id="hand"><div class="in">
+ <div class="head"><h2>Freestanding handstand for 10 seconds</h2><button data-print="hand">Print this page</button></div>
+ <dl class="facts">
+  <div><dt>2026</dt><dd>1 min on the wall</dd></div>
+  <div><dt>Goal</dt><dd>10 sec, no wall</dd></div>
+  <div><dt>Practice</dt><dd>10 min, 3 days a week</dd></div>
+  <div><dt>Finish by</dt><dd>Dec 31, 2027</dd></div>
+ </dl>
+ <h3>Each practice</h3>
+ <ol>
+  <li><b>Warm up</b> wrists and shoulders for 2 minutes.</li>
+  <li><b>Wall hold, facing the wall:</b> 2 holds of 30 seconds. Arms straight, push tall through the shoulders.</li>
+  <li><b>Toe pulls, back to the wall:</b> press your fingertips into the floor until your heels float off the wall. Hold 1 to 3 seconds, then let them settle back. 2 sets of 5.</li>
+  <li><b>Kick-ups with no wall:</b> kick more gently than you do at the wall, and pause with your legs split before you close them. 5 tries a day through March, 10 from April, 15 from July.</li>
+ </ol>
+ <p>Stop when your arms start to bend. Use grass or a mat, with about 7 feet clear all around.</p>
+ <h3>How to balance</h3>
+ <table><tbody>
+  <tr><td>Tipping over</td><td>Dig in with your fingertips. If that doesn't stop it, turn out sideways like a cartwheel.</td></tr>
+  <tr><td>Falling back to your feet</td><td>Press into the heels of your hands and lean your shoulders slightly forward.</td></tr>
+ </tbody></table>
+ <h3>Week by week, January to June 2027</h3>
+ <div class="pair" id="hlog"></div>
+ <h3>Checkpoints</h3>
+ <table><tbody>
+  <tr><td><input type="checkbox" id="k1" aria-label="March 31 done"></td><td>March 31, 2027</td><td>3 seconds. If you're not there, add a fourth day.</td></tr>
+  <tr><td><input type="checkbox" id="k2" aria-label="June 30 done"></td><td>June 30, 2027</td><td>5 seconds</td></tr>
+  <tr><td><input type="checkbox" id="k3" aria-label="December 31 done"></td><td>December 31, 2027</td><td>10 seconds</td></tr>
+ </tbody></table>
+</div></section>
 <script>
 // [rounds, each round, easy minutes, total minutes]
 const sp=(n,e)=>[n,'30 sec fast, 90 sec walk',e+' min',10+2*n+e+' min'], rep=(n,m,e)=>[n,m+' min fast, 2 min easy',e+' min',10+n*(m+2)+e+' min'];
@@ -111,6 +145,9 @@ const weeks=[sp(5,15),sp(5,15),sp(5,18),sp(6,18),sp(6,21),sp(6,21),sp(7,24),sp(7
 document.getElementById('log').innerHTML=weeks.map((w,i)=>{
   const d=new Date(2027,0,4+7*i).toLocaleDateString('en-US',{month:'short',day:'numeric'});
   return `<tr><td><input type="checkbox" id="w${i}" aria-label="Week of ${d} done"></td><td>${d}</td><td>${w[0]}</td><td>${w[1]}</td><td>${w[2]}</td><td>${w[3]}</td><td></td></tr>`}).join('');
+const hrow=i=>{const d=new Date(2027,0,4+7*i).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  return `<tr><td>${d}</td><td>${[1,2,3].map(n=>`<input type="checkbox" id="h${i}-${n}" aria-label="Week of ${d}, day ${n} done">`).join(' ')}</td><td></td></tr>`};
+document.getElementById('hlog').innerHTML=[0,13].map(o=>`<table class="log"><thead><tr><th>Week of</th><th>3 days</th><th>Best hold (sec)</th></tr></thead><tbody>${[...Array(13).keys()].map(i=>hrow(i+o)).join('')}</tbody></table>`).join('');
 // Ticks are remembered in this browser only.
 let ticks={};try{ticks=JSON.parse(localStorage.getItem('goals2027'))||{}}catch(e){}
 document.querySelectorAll('input[type=checkbox]').forEach(c=>{
