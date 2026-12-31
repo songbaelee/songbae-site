@@ -45,7 +45,7 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
 .note{font-size:14px;color:var(--soft)}
 .climb svg{display:block;width:100%;height:auto;margin:16px 0}.climb text{font:13px Inter,sans-serif;fill:var(--soft)}
 .front svg{width:44px;height:12px;vertical-align:0;margin-right:8px}
-:root{--g1:light-dark(#257de0,#338ced);--g2:light-dark(#f47230,#e76624);--g3:light-dark(#00a383,#00a888);--g4:light-dark(#c98700,#d28e05);--g5:light-dark(#d94f8a,#e24d8b)}
+:root{--g1:light-dark(#257de0,#338ced);--g2:light-dark(#f47230,#e76624);--g3:light-dark(#00a383,#00a888);--g4:light-dark(#c98700,#d28e05);--g5:light-dark(#d94f8a,#e24d8b);--g6:light-dark(#6a4ce2,#9887ef)}
 .week td{padding:6px 8px 6px 0}.week label{margin-right:8px;font-size:14px}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 40px}
 .pair .log th:last-child,.pair .log td:last-child{width:40%}
@@ -89,10 +89,10 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
 
 <section class="sheet" id="y2026"><div class="in">
  <div class="head"><h2>How 2026 went</h2><button data-print="y2026">Print this page</button></div>
- <p>Same idea, using the 2026 goals. Solid dots are real. Hollow dots are guesses.</p>
+ <p>Same idea, using the 2026 goals. Solid dots are real. Hollow dots are guesses. The X is where I stopped Salesforce.</p>
  <div id="climb26" class="climb"></div>
  <div class="scroll"><table class="front"><thead><tr><th>Goal</th><th>0 (start)</th><th>100 (goal)</th><th>End of 2026</th><th>Score</th></tr></thead><tbody id="scores26"></tbody></table></div>
- <p class="note">The 5K started from the October 2025 family run, at an easy pace.</p>
+ <p class="note">The 5K started from the October 2025 family run, at an easy pace. Salesforce scores 5 points a badge.</p>
 </div></section>
 
 <section class="sheet" id="weekly"><div class="in">
@@ -302,20 +302,30 @@ const GOALS=[
 const score=(g,v)=>Math.max(0,Math.min(100,Math.round((g.num(v)-g.a)/(g.b-g.a)*100)));
 // 2026: names in est are guesses, drawn as hollow dots.
 const PROGRESS26=[
- {date:'2026-01-01',run:'37:36',hand:0,juggle:0,cube:0,bass:0,est:['juggle','bass']},
+ {date:'2026-01-01',run:'37:36',hand:0,juggle:0,cube:0,bass:0,sf:0,est:['juggle','bass']},
+ {date:'2026-01-25',sf:1},{date:'2026-01-27',sf:2},{date:'2026-02-10',sf:3},
+ {date:'2026-02-01',run:'36:30',juggle:1,cube:1,bass:2,est:['run','juggle','cube','bass']},
  {date:'2026-02-18',cube:3,est:['cube']},
+ {date:'2026-03-10',run:'34:40',juggle:3,bass:3,est:['run','juggle','bass']},
  {date:'2026-03-24',cube:7},
- {date:'2026-05-17',run:'33:30',est:['run']},
- {date:'2026-07-01',juggle:2,bass:2,est:['juggle','bass']},
+ {date:'2026-04-14',run:'35:30',juggle:2,bass:1,est:['run','juggle','bass']},
+ {date:'2026-05-17',run:'33:30',juggle:4,est:['run','juggle']},
+ {date:'2026-06-07',bass:3,est:['bass']},
+ {date:'2026-07-05',run:'34:30',juggle:2,est:['run','juggle']},
+ {date:'2026-08-09',run:'32:30',juggle:3,bass:2,est:['run','juggle','bass']},
+ {date:'2026-09-13',run:'32:50',est:['run']},
+ {date:'2026-10-04',juggle:2,bass:3,est:['juggle','bass']},
  {date:'2026-10-18',run:'29:31'},
  {date:'2026-12-31',hand:0,juggle:4,cube:7,bass:4},
-];
+].sort((p,q)=>p.date<q.date?-1:1);
 const GOALS26=GOALS.map(g=>({...g,...{
  run:{from:'37:36',to:'30:00',a:2256,b:1800,num:sec},
  hand:{},
  juggle:{from:'0 kicks',a:0},
  cube:{from:'Not solved',to:'Solved',b:7,say:v=>v==7?'Solved, with instructions':v+' steps'},
  bass:{from:'0 bars',a:0}}[g.id]}));
+// Salesforce: 5 points a badge, an arbitrary scale. The line ends where the studying did.
+GOALS26.push({id:'sf',name:'Salesforce',from:'0 badges',to:'Certified',num:v=>v*5,a:0,b:100,say:v=>'Stopped after '+v+' badges',dash:'4 2',stop:true});
 function climb(year,goals,progress,chart,table){
  const day=d=>(new Date(d+'T12:00')-new Date(year+'-01-01T12:00'))/864e5, X=n=>44+n*(740/364), Y=v=>330-v*3;
  let h='';
@@ -324,12 +334,13 @@ function climb(year,goals,progress,chart,table){
   h+=`<line x1="${x}" x2="${x}" y1="${Y(100)}" y2="${Y(0)}" stroke="var(--rule)"/><text x="${x+4}" y="350">${new Date(year,m,1).toLocaleDateString('en-US',{month:'short'})}</text>`}
  h+=`<line x1="44" y1="${Y(0)}" x2="784" y2="${Y(100)}" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="560" y="${Y(76)}" text-anchor="end">On pace</text>`;
  goals.forEach((g,i)=>{const p=progress.filter(e=>e[g.id]!=null).map(e=>[X(day(e.date)),Y(score(g,e[g.id])),e]),c=`var(--g${i+1})`;
-  h+=`<polyline points="${p.map(q=>q[0]+','+q[1]).join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="${g.dash}"/>`+
+  h+=`<polyline points="${p.map(q=>q[0]+','+q[1]).join(' ')}" fill="none" stroke="${c}" stroke-width="${g.stop?4:2.5}" stroke-linejoin="round" stroke-dasharray="${g.dash}"/>`+
    p.map(([x,y,e])=>{const guess=(e.est||[]).includes(g.id);
-    return `<circle cx="${x}" cy="${y}" r="4.5" fill="${guess?'var(--bg)':c}" stroke="${guess?c:'var(--bg)'}" stroke-width="${guess?2:1.5}"><title>${g.name}, ${e.date}: ${g.say(e[g.id])}, score ${score(g,e[g.id])}${guess?' (guess)':''}</title></circle>`}).join('')});
+    return `<circle cx="${x}" cy="${y}" r="4.5" fill="${guess?'var(--bg)':c}" stroke="${guess?c:'var(--bg)'}" stroke-width="${guess?2:1.5}"><title>${g.name}, ${e.date}: ${g.say(e[g.id])}, score ${score(g,e[g.id])}${guess?' (guess)':''}</title></circle>`}).join('');
+  if(g.stop){const[x,y]=p.at(-1);h+=`<path d="M${x-7} ${y-7}l14 14m0 -14l-14 14" stroke="${c}" stroke-width="3" fill="none"/>`}});
  const now=g=>[...progress].reverse().find(e=>e[g.id]!=null)[g.id];
  document.getElementById(chart).innerHTML=`<svg viewBox="0 0 800 360" role="img" aria-label="${year} progress toward 100: ${goals.map(g=>g.name.replace(/"/g,'')+' '+score(g,now(g))).join(', ')}">${h}</svg>`;
- document.getElementById(table).innerHTML=goals.map((g,i)=>`<tr><td><svg viewBox="0 0 44 12" aria-hidden="true"><line x1="0" x2="44" y1="6" y2="6" stroke="var(--g${i+1})" stroke-width="3" stroke-dasharray="${g.dash}"/></svg><a href="#${g.id}">${g.name}</a></td><td>${g.from}</td><td>${g.to}</td><td>${g.say(now(g))}</td><td><b>${score(g,now(g))}</b></td></tr>`).join('');
+ document.getElementById(table).innerHTML=goals.map((g,i)=>`<tr><td><svg viewBox="0 0 44 12" aria-hidden="true"><line x1="0" x2="44" y1="6" y2="6" stroke="var(--g${i+1})" stroke-width="3" stroke-dasharray="${g.dash}"/></svg>${g.stop?g.name:`<a href="#${g.id}">${g.name}</a>`}</td><td>${g.from}</td><td>${g.to}</td><td>${g.say(now(g))}</td><td><b>${score(g,now(g))}</b></td></tr>`).join('');
 }
 climb(2027,GOALS,PROGRESS,'climb','scores');
 climb(2026,GOALS26,PROGRESS26,'climb26','scores26');
