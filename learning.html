@@ -80,6 +80,8 @@ h1{font:600 clamp(28px,3.6vw,42px)/1.08 "Space Grotesk",sans-serif;letter-spacin
 .drawer p{margin:6px 0;max-width:70ch}
 .facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft)}
 .facts b{color:var(--ink);font-weight:600}
+#dl{margin-top:20px}
+#dl:empty{display:none}
 .drawer a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
 .close{position:absolute;top:10px;right:max(5vw,16px);width:44px;height:44px;border-radius:22px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
 .find{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
@@ -256,8 +258,8 @@ function show(id) {
   selected = cards[id - 1]; selected.classList.add('sel');
   document.getElementById('dt').textContent = x.name;
   const timeName = x.kind === 'Habit' ? 'Ongoing' : ({1: 'An afternoon', 2: 'A few days', 3: 'Weeks'}[x.diff] || 'Not sure');
-  document.getElementById('df').innerHTML = [['When', x.when], ['Journey', x.journey === 'Memo' ? 'None (memo card)' : x.journey], ['Goal', x.goal], ['Time spent', timeName], ['AI', x.ai], ['', x.kept === '?' ? '' : KEPTLAB[x.kept][0]]].filter(f => f[1])
-    .map(([k, val]) => `<span>${k ? k + ': ' : ''}<b>${esc(val)}</b></span>`).join('');
+  document.getElementById('df').innerHTML = [['When', x.when], ['Journey', x.journey === 'Memo' ? 'None (memo card)' : x.journey], ['Goal', x.goal], ['Time spent', timeName], ['AI', x.ai]]
+    .map(([k, val]) => `<span>${k}: <b>${esc(val)}</b></span>`).join('');
   document.getElementById('dn').innerHTML = noteLinks(x.note) + (x.tools && x.tools !== 'Chat' ? `<br><span style="color:var(--soft);font-size:14px">Tools: ${esc(x.tools)}</span>` : '');
   document.getElementById('dl').innerHTML = [x.link ? `<a href="${esc(x.link)}">${esc(x.link.replace(/^https?:\/\//, ''))}</a>` : '', x.link2 ? `<a href="${esc(x.link2)}">${esc(x.link2label || x.link2)}</a>` : '', x.how ? `<a href="how.html?w=${esc(x.how)}">More →</a>` : ''].filter(Boolean).join(' · ');
   drawer.classList.add('open');
