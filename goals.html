@@ -56,7 +56,7 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
  body[data-only] .sheet.only{break-before:auto}
  .pair{grid-template-columns:1fr 1fr;gap:0 30pt}
  .cube{font-size:10pt;line-height:1.2}.cube .mv{min-width:0;font-size:10.5pt}.cube th:last-child{width:6%}
- #cube p{margin:3pt 0}
+ #cube p{margin:2pt 0}#cube h3{margin:5pt 0 1pt}#cube .pair td{padding:.5pt 8pt .5pt 0}
  .note{font-size:9.5pt;line-height:1.25;margin:0}
  button{display:none}.head{margin-bottom:8pt}li{margin:1pt 0}
  h1,h2{font-size:24pt}h3{font-size:12.5pt;margin:7pt 0 2pt}
@@ -207,24 +207,25 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
  <h3>Milestones</h3>
  <p>You've got steps 1 to 7 when you can do that step on 3 cubes in a row without looking.</p>
  <div class="scroll"><table class="cube"><thead><tr><th>Done</th><th>No.</th><th>Step</th><th>What to do</th><th>Moves</th><th>Date</th></tr></thead><tbody>
-  <tr><td><input type="checkbox" id="q1" aria-label="Cube milestone 1 reached"></td><td>1</td><td>White cross</td><td>White on top. Match each edge to its side center.</td><td class="mv">No set moves</td><td></td></tr>
-  <tr><td><input type="checkbox" id="q2" aria-label="Cube milestone 2 reached"></td><td>2</td><td>White corners</td><td>White on top. Put the corner right below its spot, at the front right. Repeat until it goes in.</td><td class="mv">R' D' R D</td><td></td></tr>
-  <tr><td><input type="checkbox" id="q3" aria-label="Cube milestone 3 reached"></td><td>3</td><td>Middle layer</td><td>White on the bottom from here on. Match a top edge to the front center, then send it right or left.</td><td class="mv">Right: U R U' R' U' F' U F<br>Left: U' L' U L U F U' F'</td><td></td></tr>
-  <tr><td><input type="checkbox" id="q4" aria-label="Cube milestone 4 reached"></td><td>4</td><td>Yellow cross</td><td>Dot: 3 times. L shape: hold it at the back and left, 2 times. Line: hold it left to right, once.</td><td class="mv">F R U R' U' F'</td><td></td></tr>
-  <tr><td><input type="checkbox" id="q5" aria-label="Cube milestone 5 reached"></td><td>5</td><td>Yellow edges</td><td>Turn the top until two edges match their sides. Hold those at the back and right. If they are opposite, do it once and check again.</td><td class="mv">R U R' U R U2 R' U</td><td></td></tr>
-  <tr><td><input type="checkbox" id="q6" aria-label="Cube milestone 6 reached"></td><td>6</td><td>Place corners</td><td>Hold a corner that is in the right place at the front right. Repeat until all four are. If none is, do it once first.</td><td class="mv">U R U' L' U R' U' L</td><td></td></tr>
-  <tr><td><input type="checkbox" id="q7" aria-label="Cube milestone 7 reached"></td><td>7</td><td>Twist corners</td><td>Hold a wrong corner at the front right. Repeat until yellow is on top, then turn only the top to bring up the next one.</td><td class="mv">R' D' R D, twice</td><td></td></tr>
+  <tr><td><input type="checkbox" id="q1" aria-label="Cube milestone 1 reached"></td><td>1</td><td>White cross</td><td>Make the daisy: white edges around the yellow center. Match each edge to its side center, then turn that side twice.</td><td class="mv">Daisy, match, turn twice</td><td></td></tr>
+  <tr><td><input type="checkbox" id="q2" aria-label="Cube milestone 2 reached"></td><td>2</td><td>White corners</td><td>White on the bottom. Move the corner above its spot, at the right corner. Repeat until it goes in.</td><td class="mv">4 moves</td><td></td></tr>
+  <tr><td><input type="checkbox" id="q3" aria-label="Cube milestone 3 reached"></td><td>3</td><td>Second layer</td><td>Match a top edge to the front center. Turn the top away from the side it goes to, then follow the moves. "Turn cube" means bring that side to face you.</td><td class="mv">Right: TL, 4 moves,<br>turn cube, other hand<br>Left: TR, other hand,<br>turn cube, 4 moves</td><td></td></tr>
+  <tr><td><input type="checkbox" id="q4" aria-label="Cube milestone 4 reached"></td><td>4</td><td>Yellow cross</td><td>Dot: 3 times. L shape: hold it at the back and left, 2 times. Line: hold it left to right, once.</td><td class="mv">Front right, 4 moves,<br>front back</td><td></td></tr>
+  <tr><td><input type="checkbox" id="q5" aria-label="Cube milestone 5 reached"></td><td>5</td><td>Match cross colors</td><td>Turn the top until two edges match. Hold them at the back and right. If they are opposite, do it once and check again.</td><td class="mv">RU TL RD<br>TL RU TR TR RD</td><td></td></tr>
+  <tr><td><input type="checkbox" id="q6" aria-label="Cube milestone 6 reached"></td><td>6</td><td>Match corners</td><td>Hold a matched corner at the front right. Repeat until all four match. If none does, do it once first.</td><td class="mv">TL RU TR LU<br>TL RD TR LD</td><td></td></tr>
+  <tr><td><input type="checkbox" id="q7" aria-label="Cube milestone 7 reached"></td><td>7</td><td>Solve the cube</td><td>Yellow on the bottom. Hold a wrong corner at the bottom front right. Repeat until yellow faces down, then turn only the bottom to bring the next one.</td><td class="mv">4 moves, then<br>turn bottom</td><td></td></tr>
   <tr><td><input type="checkbox" id="q8" aria-label="Cube milestone 8 reached"></td><td>8</td><td>Whole cube</td><td>From memory on 3 different days</td><td class="mv"></td><td></td></tr>
  </tbody></table></div>
  <h3>Reading the moves</h3>
- <p>R is right, L left, U top, D bottom, F front. A letter alone is a quarter turn clockwise, as if you were facing that side. An apostrophe (R') is counterclockwise. U2 is a half turn.</p>
+ <p><b>4 moves:</b> RU TL RD TR. <b>Other hand:</b> LU TR LD TL.</p>
+ <p>RU and RD turn the right side up or down. LU and LD do the same on the left. TL and TR turn the top to the left or right. Front right means turn the front clockwise, and front back undoes it.</p>
  <h3>Each practice</h3>
  <ol>
   <li><b>Drill</b> the moves for your current step 10 times, slowly, saying them aloud.</li>
   <li><b>Solve</b> the whole cube. Cover the steps you've passed and look only at the rest.</li>
   <li><b>If you get stuck,</b> look, finish the solve, and drill that step again.</li>
  </ol>
- <p>In step 7 the cube looks scrambled partway through. Keep going, and always finish all four moves.</p>
+ <p>In step 7 the cube looks scrambled partway through. Keep going, and always finish all 4 moves.</p>
  <h3>Practice log, first 12 weeks of 2027</h3>
  <div class="pair" id="qlog"></div>
 </div></section>
