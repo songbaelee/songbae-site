@@ -37,6 +37,10 @@ p{margin:8px 0}
 input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);vertical-align:-4px}
 .miles td:first-child+td+td{white-space:nowrap}
 .miles th:last-child,.miles td:last-child{width:13%}
+.cube td:nth-child(3){font-weight:600}
+.cube .mv{min-width:180px}
+.cube td:nth-child(3){white-space:nowrap}
+.cube th:last-child{width:9%}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 40px}
 .pair .log th:last-child,.pair .log td:last-child{width:40%}
 .log th,.log td{white-space:nowrap}
@@ -51,6 +55,8 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
  body[data-only] .sheet:not(.only){display:none}
  body[data-only] .sheet.only{break-before:auto}
  .pair{grid-template-columns:1fr 1fr;gap:0 30pt}
+ .cube{font-size:10pt;line-height:1.2}.cube .mv{min-width:0;width:118pt;font-size:10.5pt}.cube th:last-child{width:6%}
+ #cube p{margin:3pt 0}
  .note{font-size:9.5pt;line-height:1.25;margin:0}
  button{display:none}.head{margin-bottom:8pt}li{margin:1pt 0}
  h1,h2{font-size:24pt}h3{font-size:12.5pt;margin:7pt 0 2pt}
@@ -73,7 +79,7 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
   <tr><td><a href="#run">Run a 5K</a></td><td>29:31 at Wheaton in October 2026, goal met</td><td>Under 29:30 at Cabin John in May 2027<br>Under 27:10 at Wheaton in October 2027</td></tr>
   <tr><td><a href="#hand">Freestanding handstand</a></td><td>1 minute against the wall, no freestanding hold yet</td><td>10 seconds freestanding by December 31, 2027</td></tr>
   <tr><td><a href="#juggle">Juggle a soccer ball</a></td><td>Under 5 in a row</td><td>20 in a row, feet only, by December 31, 2027</td></tr>
-  <tr class="todo"><td>Rubik's Cube</td><td>To review</td><td>To decide</td></tr>
+  <tr><td><a href="#cube">Solve a Rubik's Cube</a></td><td>Can solve it with instructions</td><td>From memory by March 31, 2027</td></tr>
   <tr class="todo"><td>"Autumn Leaves" on bass</td><td>To review</td><td>To decide</td></tr>
   </tbody></table></div>
 </div></section>
@@ -189,6 +195,39 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
  <h3>Practice log, first 16 weeks of 2027</h3>
  <div class="pair" id="jlog"></div>
 </div></section>
+
+<section class="sheet" id="cube"><div class="in">
+ <div class="head"><h2>Solve a Rubik's Cube from memory</h2><button data-print="cube">Print this page</button></div>
+ <dl class="facts">
+  <div><dt>Starting point</dt><dd>With instructions</dd></div>
+  <div><dt>Goal</dt><dd>From memory</dd></div>
+  <div><dt>Practice</dt><dd>10 min, 4 days</dd></div>
+  <div><dt>Finish by</dt><dd>Mar 31, 2027</dd></div>
+ </dl>
+ <h3>Milestones</h3>
+ <p>You've got steps 1 to 7 when you can do that step on 3 cubes in a row without looking.</p>
+ <div class="scroll"><table class="cube"><thead><tr><th>Done</th><th>No.</th><th>Step</th><th>What to do</th><th>Moves</th><th>Date</th></tr></thead><tbody>
+  <tr><td><input type="checkbox" id="q1" aria-label="Cube milestone 1 reached"></td><td>1</td><td>White cross</td><td>White on top. Match each edge to its side center.</td><td class="mv">No set moves</td><td></td></tr>
+  <tr><td><input type="checkbox" id="q2" aria-label="Cube milestone 2 reached"></td><td>2</td><td>White corners</td><td>White on top. Put the corner right below its spot, at the front right. Repeat until it goes in.</td><td class="mv">R' D' R D</td><td></td></tr>
+  <tr><td><input type="checkbox" id="q3" aria-label="Cube milestone 3 reached"></td><td>3</td><td>Middle layer</td><td>White on the bottom from here on. Match a top edge to the front center, then send it right or left.</td><td class="mv">Right: U R U' R' U' F' U F<br>Left: U' L' U L U F U' F'</td><td></td></tr>
+  <tr><td><input type="checkbox" id="q4" aria-label="Cube milestone 4 reached"></td><td>4</td><td>Yellow cross</td><td>Dot: 3 times. L shape: hold it at the back and left, 2 times. Line: hold it left to right, once.</td><td class="mv">F R U R' U' F'</td><td></td></tr>
+  <tr><td><input type="checkbox" id="q5" aria-label="Cube milestone 5 reached"></td><td>5</td><td>Yellow edges</td><td>Turn the top until two edges match their sides. Hold those at the back and right. If they are opposite, do it once and check again.</td><td class="mv">R U R' U R U2 R' U</td><td></td></tr>
+  <tr><td><input type="checkbox" id="q6" aria-label="Cube milestone 6 reached"></td><td>6</td><td>Place corners</td><td>Hold a corner that is in the right place at the front right. Repeat until all four are. If none is, do it once first.</td><td class="mv">U R U' L' U R' U' L</td><td></td></tr>
+  <tr><td><input type="checkbox" id="q7" aria-label="Cube milestone 7 reached"></td><td>7</td><td>Twist corners</td><td>Hold a wrong corner at the front right. Repeat until yellow is on top, then turn only the top to bring up the next one.</td><td class="mv">R' D' R D, twice</td><td></td></tr>
+  <tr><td><input type="checkbox" id="q8" aria-label="Cube milestone 8 reached"></td><td>8</td><td>Whole cube</td><td>From memory on 3 different days</td><td class="mv"></td><td></td></tr>
+ </tbody></table></div>
+ <h3>Reading the moves</h3>
+ <p>R is right, L left, U top, D bottom, F front. A letter alone is a quarter turn clockwise, as if you were facing that side. An apostrophe (R') is counterclockwise. U2 is a half turn.</p>
+ <h3>Each practice</h3>
+ <ol>
+  <li><b>Drill</b> the moves for your current step 10 times, slowly, saying them aloud.</li>
+  <li><b>Solve</b> the whole cube. Cover the steps you've passed and look only at the rest.</li>
+  <li><b>If you get stuck,</b> look, finish the solve, and drill that step again.</li>
+ </ol>
+ <p>In step 7 the cube looks scrambled partway through. Keep going, and always finish all four moves.</p>
+ <h3>Practice log, first 12 weeks of 2027</h3>
+ <div class="pair" id="qlog"></div>
+</div></section>
 <script>
 // [rounds, each round, easy minutes, total minutes]
 const sp=(n,e)=>[n,'30 sec fast, 90 sec walk',e+' min',10+2*n+e+' min'], rep=(n,m,e)=>[n,m+' min fast, 2 min easy',e+' min',10+n*(m+2)+e+' min'];
@@ -199,8 +238,8 @@ document.getElementById('log').innerHTML=weeks.map((w,i)=>{
   return `<tr><td><input type="checkbox" id="w${i}" aria-label="Week of ${d} done"></td><td>${d}</td><td>${w[0]}</td><td>${w[1]}</td><td>${w[2]}</td><td>${w[3]}</td><td></td></tr>`}).join('');
 const row=(p,i)=>{const d=new Date(2027,0,4+7*i).toLocaleDateString('en-US',{month:'short',day:'numeric'});
   return `<tr><td>${d}</td><td>${[1,2,3,4].map(n=>`<input type="checkbox" id="${p}${i}-${n}" aria-label="Week of ${d}, day ${n} done">`).join(' ')}</td><td></td></tr>`};
-const plog=(id,p,last)=>document.getElementById(id).innerHTML=[0,8].map(o=>`<table class="log"><thead><tr><th>Week of</th><th>4 days</th><th>${last}</th></tr></thead><tbody>${[...Array(8).keys()].map(i=>row(p,i+o)).join('')}</tbody></table>`).join('');
-plog('hlog','h','Milestone, best hold');plog('jlog','j','Milestone, best run');
+const plog=(id,p,last,half=8)=>document.getElementById(id).innerHTML=[0,half].map(o=>`<table class="log"><thead><tr><th>Week of</th><th>4 days</th><th>${last}</th></tr></thead><tbody>${[...Array(half).keys()].map(i=>row(p,i+o)).join('')}</tbody></table>`).join('');
+plog('hlog','h','Milestone, best hold');plog('jlog','j','Milestone, best run');plog('qlog','q-','Step, times I looked',6);
 // Ticks are remembered in this browser only.
 let ticks={};try{ticks=JSON.parse(localStorage.getItem('goals2027'))||{}}catch(e){}
 document.querySelectorAll('input[type=checkbox]').forEach(c=>{
