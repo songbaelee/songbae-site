@@ -33,7 +33,7 @@ blockquote p:first-of-type{margin-top:0}blockquote p:last-child{margin-bottom:0}
   <p class="kicker">More about this card</p>
   <p><a href="learning.html">See all the cards</a> · <a href="story.html">Read the story</a></p>
 </div></header>
-<main class="story" id="out"><p class="draft">Rough draft, Nov 2026</p><p>Loading…</p></main>
+<main class="story" id="out"><p class="draft">Rough draft</p><p>Loading…</p></main>
 <script>
 // Each write-up is a Markdown file in notes/, opened as how.html?w=<file name without .md>
 const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -61,7 +61,7 @@ function md(text) {
 }
 const w = new URLSearchParams(location.search).get('w') || '';
 const outEl = document.getElementById('out');
-const draft = '<p class="draft">Rough draft, Nov 2026</p>';
+const draft = '<p class="draft">Rough draft</p>';
 if (!/^[a-z0-9-]+$/.test(w)) outEl.innerHTML = draft + '<p>Pick a card on the <a href="learning.html">cards page</a> and follow its “More” link.</p>';
 else fetch('notes/' + w + '.md').then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
   outEl.innerHTML = draft + md(t);
