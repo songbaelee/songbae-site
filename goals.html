@@ -41,8 +41,11 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
 .cube .mv{white-space:nowrap}
 .cube td:nth-child(3){white-space:nowrap}
 .cube th:last-child{width:9%}
-.nw,.week td{white-space:nowrap}
-.sq input{margin-right:3px}.cnt{font-size:14px;color:var(--soft);margin-left:4px}
+.week td{white-space:nowrap}
+.note{font-size:14px;color:var(--soft)}
+#climb svg{display:block;width:100%;height:auto;margin:16px 0}#climb text{font:13px Inter,sans-serif;fill:var(--soft)}
+.front svg{width:44px;height:12px;vertical-align:0;margin-right:8px}
+:root{--g1:light-dark(#257de0,#338ced);--g2:light-dark(#f47230,#e76624);--g3:light-dark(#00a383,#00a888);--g4:light-dark(#c98700,#d28e05);--g5:light-dark(#d94f8a,#e24d8b)}
 .week td{padding:6px 8px 6px 0}.week label{margin-right:8px;font-size:14px}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 40px}
 .pair .log th:last-child,.pair .log td:last-child{width:40%}
@@ -60,7 +63,7 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
  .pair{grid-template-columns:1fr 1fr;gap:0 30pt}
  .cube{font-size:10pt;line-height:1.2}.cube .mv{min-width:0;font-size:10.5pt}.cube th:last-child{width:6%}
  #cube p{margin:2pt 0}#cube h3{margin:5pt 0 1pt}#cube .pair td{padding:.5pt 8pt .5pt 0}
- .front td{padding:4pt 8pt 4pt 0}.week td{padding:2pt 4pt 2pt 0}.week label{font-size:9pt;margin-right:4pt}.cnt{display:none}#all p{margin:3pt 0}
+ .front td{padding:4pt 8pt 4pt 0}.week td{padding:2pt 4pt 2pt 0}.week label{font-size:9pt;margin-right:4pt}#all p{margin:3pt 0}
  #run p{margin:3pt 0}#run .log th,#run .log td{padding:.3pt 8pt .3pt 0}#run h3{margin:5pt 0 1pt}
  .note{font-size:9.5pt;line-height:1.25;margin:0}
  button{display:none}.head{margin-bottom:8pt}li{margin:1pt 0}
@@ -77,18 +80,15 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
 </head>
 <body>
 <section class="sheet" id="all"><div class="in">
- <div class="head"><h1>Goals for 2027</h1><button data-print="">Print everything</button></div>
- <p>Fill in one box for each milestone you reach.</p>
- <div class="scroll"><table class="front">
-  <thead><tr><th>Goal</th><th>Milestones</th><th>End of 2026</th><th>Goal for 2027</th></tr></thead>
-  <tbody>
-  <tr><td><a href="#run">Run a 5K</a></td><td class="nw"><span class="sq" data-n="3"><input type="checkbox" data-k="c1" aria-label="Run a 5K, milestone 1"><input type="checkbox" data-k="c2" aria-label="Run a 5K, milestone 2"><input type="checkbox" data-k="c3" aria-label="Run a 5K, milestone 3"></span> <span class="cnt"></span></td><td>29:31</td><td>Under 29:30 in May,<br>under 27:10 in October</td></tr>
-  <tr><td><a href="#hand">Freestanding handstand</a></td><td class="nw"><span class="sq" data-n="7"><input type="checkbox" data-k="m1" aria-label="Freestanding handstand, milestone 1"><input type="checkbox" data-k="m2" aria-label="Freestanding handstand, milestone 2"><input type="checkbox" data-k="m3" aria-label="Freestanding handstand, milestone 3"><input type="checkbox" data-k="m4" aria-label="Freestanding handstand, milestone 4"><input type="checkbox" data-k="m5" aria-label="Freestanding handstand, milestone 5"><input type="checkbox" data-k="m6" aria-label="Freestanding handstand, milestone 6"><input type="checkbox" data-k="m7" aria-label="Freestanding handstand, milestone 7"></span> <span class="cnt"></span></td><td>1 minute on the wall</td><td>5 seconds, no wall, by December 31</td></tr>
-  <tr><td><a href="#juggle">Juggle a soccer ball</a></td><td class="nw"><span class="sq" data-n="8"><input type="checkbox" data-k="b1" aria-label="Juggle a soccer ball, milestone 1"><input type="checkbox" data-k="b2" aria-label="Juggle a soccer ball, milestone 2"><input type="checkbox" data-k="b3" aria-label="Juggle a soccer ball, milestone 3"><input type="checkbox" data-k="b4" aria-label="Juggle a soccer ball, milestone 4"><input type="checkbox" data-k="b5" aria-label="Juggle a soccer ball, milestone 5"><input type="checkbox" data-k="b6" aria-label="Juggle a soccer ball, milestone 6"><input type="checkbox" data-k="b7" aria-label="Juggle a soccer ball, milestone 7"><input type="checkbox" data-k="b8" aria-label="Juggle a soccer ball, milestone 8"></span> <span class="cnt"></span></td><td>Under 5</td><td>20 in a row, feet only, by December 31</td></tr>
-  <tr><td><a href="#cube">Solve a Rubik's Cube</a></td><td class="nw"><span class="sq" data-n="8"><input type="checkbox" data-k="q1" aria-label="Solve a Rubik's Cube, milestone 1"><input type="checkbox" data-k="q2" aria-label="Solve a Rubik's Cube, milestone 2"><input type="checkbox" data-k="q3" aria-label="Solve a Rubik's Cube, milestone 3"><input type="checkbox" data-k="q4" aria-label="Solve a Rubik's Cube, milestone 4"><input type="checkbox" data-k="q5" aria-label="Solve a Rubik's Cube, milestone 5"><input type="checkbox" data-k="q6" aria-label="Solve a Rubik's Cube, milestone 6"><input type="checkbox" data-k="q7" aria-label="Solve a Rubik's Cube, milestone 7"><input type="checkbox" data-k="q8" aria-label="Solve a Rubik's Cube, milestone 8"></span> <span class="cnt"></span></td><td>With instructions</td><td>From memory by March 31</td></tr>
-  <tr><td><a href="#bass">"Autumn Leaves" on bass</a></td><td class="nw"><span class="sq" data-n="8"><input type="checkbox" data-k="a1" aria-label="Autumn Leaves on bass, milestone 1"><input type="checkbox" data-k="a2" aria-label="Autumn Leaves on bass, milestone 2"><input type="checkbox" data-k="a3" aria-label="Autumn Leaves on bass, milestone 3"><input type="checkbox" data-k="a4" aria-label="Autumn Leaves on bass, milestone 4"><input type="checkbox" data-k="a5" aria-label="Autumn Leaves on bass, milestone 5"><input type="checkbox" data-k="a6" aria-label="Autumn Leaves on bass, milestone 6"><input type="checkbox" data-k="a7" aria-label="Autumn Leaves on bass, milestone 7"><input type="checkbox" data-k="a8" aria-label="Autumn Leaves on bass, milestone 8"></span> <span class="cnt"></span></td><td>First 4 bars</td><td>Whole song by June 30</td></tr>
-  </tbody></table></div>
- <h3>Weekly checklist, 2027</h3>
+ <div class="head"><h1>Goals for 2027</h1><span><button data-print="all">Print this page</button> <button data-print="">Print everything</button></span></div>
+ <p>Every goal runs from 0, where it started, to 100, the goal for the year. The dashed line is on pace for December 31.</p>
+ <div id="climb"></div>
+ <div class="scroll"><table class="front"><thead><tr><th>Goal</th><th>0 (start)</th><th>100 (goal)</th><th>Now</th><th>Score</th></tr></thead><tbody id="scores"></tbody></table></div>
+ <p class="note" id="asof"></p>
+</div></section>
+
+<section class="sheet" id="weekly"><div class="in">
+ <div class="head"><h2>Weekly checklist, 2027</h2><button data-print="weekly">Print this page</button></div>
  <p>10 minutes for each skill. H handstand, J juggling, C cube, B bass.</p>
  <div class="scroll"><table class="week"><thead><tr><th>Week of</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead><tbody id="week"></tbody></table></div>
 </div></section>
@@ -278,6 +278,34 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
  <div class="pair" id="alog"></div>
 </div></section>
 <script>
+// PROGRESS: add one line a month. run is a 5K time (add ' CJ' for Cabin John), hand is seconds,
+// juggle is kicks in a row, cube is steps from memory (of 8), bass is bars you can play (of 32).
+const PROGRESS=[
+ {date:'2027-01-01',run:'29:31',hand:0,juggle:4,cube:0,bass:4},
+];
+const sec=t=>{const[m,x]=t.split(' ')[0].split(':');return m*60+ +x};
+// Cabin John is hilly, so it is scored 70 seconds easier: 29:30 there is halfway to the Wheaton goal.
+const GOALS=[
+ {id:'run',name:'5K',from:'29:31',to:'27:10',num:v=>sec(v)-(/CJ/.test(v)?70:0),a:1771,b:1630,say:v=>v.replace(' CJ',' at Cabin John'),dash:''},
+ {id:'hand',name:'Handstand',from:'0 seconds',to:'5 seconds',num:v=>v,a:0,b:5,say:v=>v+' seconds',dash:'2 5'},
+ {id:'juggle',name:'Juggling',from:'4 kicks',to:'20 kicks',num:v=>v,a:4,b:20,say:v=>v+' kicks',dash:'13 4'},
+ {id:'cube',name:"Rubik's Cube",from:'0 steps',to:'8 steps',num:v=>v,a:0,b:8,say:v=>v+' steps',dash:'13 4 2 4'},
+ {id:'bass',name:'"Autumn Leaves"',from:'4 bars',to:'32 bars',num:v=>v,a:4,b:32,say:v=>v+' bars',dash:'7 3 2 3 2 3'}];
+const score=(g,v)=>Math.max(0,Math.min(100,Math.round((g.num(v)-g.a)/(g.b-g.a)*100)));
+{const day=d=>(new Date(d+'T12:00')-new Date('2027-01-01T12:00'))/864e5, X=n=>44+n*(740/364), Y=v=>330-v*3;
+ let h='';
+ [0,25,50,75,100].forEach(v=>h+=`<line x1="44" x2="784" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="36" y="${Y(v)+4}" text-anchor="end">${v}</text>`);
+ for(let m=0;m<12;m++){const x=X(day(`2027-${String(m+1).padStart(2,'0')}-01`));
+  h+=`<line x1="${x}" x2="${x}" y1="${Y(100)}" y2="${Y(0)}" stroke="var(--rule)"/><text x="${x+4}" y="350">${new Date(2027,m,1).toLocaleDateString('en-US',{month:'short'})}</text>`}
+ h+=`<line x1="44" y1="${Y(0)}" x2="784" y2="${Y(100)}" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="600" y="${Y(90)}" text-anchor="end">On pace</text>`;
+ GOALS.forEach((g,i)=>{const p=PROGRESS.filter(e=>e[g.id]!=null).map(e=>[X(day(e.date)),Y(score(g,e[g.id])),e]),c=`var(--g${i+1})`;
+  h+=`<polyline points="${p.map(q=>q[0]+','+q[1]).join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="${g.dash}"/>`+
+   p.map(([x,y,e])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="${c}" stroke="var(--band)" stroke-width="1.5"><title>${g.name}, ${e.date}: ${g.say(e[g.id])}, score ${score(g,e[g.id])}</title></circle>`).join('')});
+ const now=g=>[...PROGRESS].reverse().find(e=>e[g.id]!=null)[g.id];
+ document.getElementById('climb').innerHTML=`<svg viewBox="0 0 800 360" role="img" aria-label="Progress toward 100: ${GOALS.map(g=>g.name.replace(/"/g,'')+' '+score(g,now(g))).join(', ')}">${h}</svg>`;
+ document.getElementById('scores').innerHTML=GOALS.map((g,i)=>`<tr><td><svg viewBox="0 0 44 12" aria-hidden="true"><line x1="0" x2="44" y1="6" y2="6" stroke="var(--g${i+1})" stroke-width="3" stroke-dasharray="${g.dash}"/></svg><a href="#${g.id}">${g.name}</a></td><td>${g.from}</td><td>${g.to}</td><td>${g.say(now(g))}</td><td><b>${score(g,now(g))}</b></td></tr>`).join('');
+ document.getElementById('asof').textContent='Last updated '+new Date(PROGRESS.at(-1).date+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'. The May race at Cabin John is hillier, so 29:30 there scores 50.';
+}
 // [rounds, each round, easy minutes, total minutes]
 const sp=(n,e)=>[n,'30 sec fast, 90 sec walk',e+' min',10+2*n+e+' min'], rep=(n,m,e)=>[n,m+' min fast, 2 min easy',e+' min',10+n*(m+2)+e+' min'];
 const weeks=[sp(5,15),sp(5,15),sp(5,18),sp(6,18),sp(6,21),sp(6,21),sp(7,24),sp(7,24),sp(7,27),sp(8,27),sp(8,30),sp(8,30),
@@ -298,8 +326,7 @@ document.getElementById('week').innerHTML=weeks.map((w,i)=>{
 // Ticks are remembered in this browser only.
 let ticks={};try{ticks=JSON.parse(localStorage.getItem('goals2027'))||{}}catch(e){}
 const key=c=>c.dataset.k||c.id, boxes=[...document.querySelectorAll('input[type=checkbox]')];
-const show=()=>{boxes.forEach(c=>c.checked=!!ticks[key(c)]);
-  document.querySelectorAll('.sq').forEach(q=>q.nextElementSibling.textContent=q.querySelectorAll(':checked').length+' of '+q.dataset.n)};
+const show=()=>boxes.forEach(c=>c.checked=!!ticks[key(c)]);
 boxes.forEach(c=>c.onchange=()=>{ticks[key(c)]=c.checked;show();try{localStorage.setItem('goals2027',JSON.stringify(ticks))}catch(e){}});
 show();
 document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>{
