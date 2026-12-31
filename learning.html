@@ -155,6 +155,11 @@ const VIEWS = {
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const cls = x => ({'Making things': 'k-make', 'How I work': 'k-work'}[x.journey] || 'k-memo');
+// The front of a card shows only the start date ("May – Sep 2025" becomes "May 2025"); the panel shows the full range
+const startOf = w => {
+  const [a, b] = w.split('–').map(t => t.trim());
+  return /\d{4}/.test(a) || !b ? a : a + ' ' + b.match(/\d{4}/)[0];
+};
 board.innerHTML = DATA.map(x => `<button class="card ${cls(x)}" id="c${x.id}" data-id="${x.id}" aria-label="${esc(x.name)}"><span class="t">${x.star ? '★ ' : ''}${esc(x.name)}</span><span class="m"><span>${esc(startOf(x.when))}</span></span></button>`).join('');
 const cards = DATA.map(x => document.getElementById('c' + x.id));
 let heads = [], current = 'time', selected = null;
@@ -167,11 +172,6 @@ const routesEl = document.getElementById('routes');
 routesEl.innerHTML = `<button data-r="*" aria-pressed="true">All</button>` + JOURNEYS.map(j => `<button data-r="${j[0]}" aria-pressed="false" title="${j[3]}"><i class="sw ${j[2]}"></i>${j[1]}<small>${DATA.filter(x => x.journey === j[0]).length}</small></button>`).join('') + `<button data-r="★" aria-pressed="false">★ Highlights<small>${DATA.filter(x => x.star).length}</small></button>`;
 function syncRoutes() { routesEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === '*' ? !picked.size : picked.has(b.dataset.r))); }
 routesEl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const r = b.dataset.r; const was = picked.has(r); picked.clear(); if (r !== '*' && !was) picked.add(r); syncRoutes(); layout(); });
-// The front of a card shows only the start date ("May – Sep 2025" becomes "May 2025"); the panel shows the full range
-const startOf = w => {
-  const [a, b] = w.split('–').map(t => t.trim());
-  return /\d{4}/.test(a) || !b ? a : a + ' ' + b.match(/\d{4}/)[0];
-};
 // Optional field: hideTools = leave the Tools line out of the panel
 // Notes can hold links written as [words](https://address)
 const noteLinks = s => esc(s).replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2">$1</a>');
