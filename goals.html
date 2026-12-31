@@ -48,7 +48,8 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
 :root{--g1:light-dark(#257de0,#338ced);--g2:light-dark(#f47230,#e76624);--g3:light-dark(#00a383,#00a888);--g4:light-dark(#c98700,#d28e05);--g5:light-dark(#d94f8a,#e24d8b);--g6:light-dark(#6a4ce2,#9887ef)}
 .week td{padding:6px 8px 6px 0}.week label{margin-right:8px;font-size:14px}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 40px}
-.pair .log th:last-child,.pair .log td:last-child{width:40%}
+.pair .log th:last-child,.pair .log td:last-child{width:65%}
+.pair .log td{height:34px}
 .log th,.log td{white-space:nowrap}
 .log th:last-child,.log td:last-child{width:22%}
 @media print{
@@ -62,7 +63,7 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
  body[data-only] .sheet.only{break-before:auto}
  .pair{grid-template-columns:1fr 1fr;gap:0 30pt}
  .cube{font-size:10pt;line-height:1.2}.cube .mv{min-width:0;font-size:10.5pt}.cube th:last-child{width:6%}
- #cube p{margin:2pt 0}#cube h3{margin:5pt 0 1pt}#cube .pair td{padding:.5pt 8pt .5pt 0}
+ #cube p{margin:2pt 0}#cube h3{margin:5pt 0 1pt}.pair .log td{height:20pt}#cube .pair .log td{height:14pt}
  .front td{padding:4pt 8pt 4pt 0}.week td{padding:2pt 4pt 2pt 0}.week label{font-size:9pt;margin-right:4pt}#all p{margin:3pt 0}
  #run p{margin:3pt 0}#run .log th,#run .log td{padding:.3pt 8pt .3pt 0}#run h3{margin:5pt 0 1pt}
  .note{font-size:9.5pt;line-height:1.25;margin:0}
@@ -97,7 +98,7 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
 
 <section class="sheet" id="weekly"><div class="in">
  <div class="head"><h2>Weekly checklist, 2027</h2><button data-print="weekly">Print this page</button></div>
- <p>10 minutes for each skill. H handstand, J juggling, C cube, B bass.</p>
+ <p>10 minutes for each skill. H handstand, J juggling, C cube, B bass. Check the box when you finish.</p>
  <div class="scroll"><table class="week"><thead><tr><th>Week of</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead><tbody id="week"></tbody></table></div>
 </div></section>
 
@@ -166,7 +167,7 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
   <li><b>Stop</b> when your arms start to bend or your wrists hurt.</li>
  </ol>
  <p><b>Tipping over:</b> dig in with your fingertips, or turn out sideways. <b>Falling back to your feet:</b> press into the heels of your hands.</p>
- <h3>Practice log, first 16 weeks of 2027</h3>
+ <h3>Best result each month, 2027</h3>
  <div class="pair" id="hlog"></div>
 </div></section>
 
@@ -194,7 +195,7 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
  <ol>
   <li><b>Warm up</b> for 2 minutes with the milestone you last finished.</li>
   <li><b>Work on your current milestone</b> for about 6 minutes, using both feet.</li>
-  <li><b>Finish</b> with 5 tries at your longest run. Write down the best one.</li>
+  <li><b>Finish</b> with 5 tries at your longest run.</li>
  </ol>
  <h3>Every kick</h3>
  <ul>
@@ -209,7 +210,7 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
   <tr><td>Ball flies forward</td><td>Pull your toes up and get your foot more level under the ball.</td></tr>
   <tr><td>Ball shoots sideways</td><td>Firm up your ankle and hit the middle of the ball.</td></tr>
  </tbody></table>
- <h3>Practice log, first 16 weeks of 2027</h3>
+ <h3>Best result each month, 2027</h3>
  <div class="pair" id="jlog"></div>
 </div></section>
 
@@ -243,7 +244,7 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
   <li><b>If you get stuck,</b> look, finish the solve, and drill that step again.</li>
  </ol>
  <p>In step 7 the cube looks scrambled partway through. Keep going, and always finish all 4 moves.</p>
- <h3>Practice log, first 12 weeks of 2027</h3>
+ <h3>Best result each month, 2027</h3>
  <div class="pair" id="qlog"></div>
 </div></section>
 
@@ -273,7 +274,7 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
   <li><b>Warm up</b> for 2 minutes with the milestone you last finished.</li>
   <li><b>Loop the hard spot</b> for 3 minutes. Pick the 2 bars that trip you up and play them slowly, over and over.</li>
   <li><b>Work on your current milestone</b> for 4 minutes with a metronome.</li>
-  <li><b>Finish</b> with one run from bar 1 as far as you can go. Write down the last bar you reached.</li>
+  <li><b>Finish</b> with one run from bar 1 as far as you can go.</li>
  </ol>
  <h3>Every note</h3>
  <ul>
@@ -282,7 +283,7 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
   <li>If you miss the same spot twice, slow down by 10.</li>
   <li>Land on the first note of each bar exactly on the beat.</li>
  </ul>
- <h3>Practice log, first 16 weeks of 2027</h3>
+ <h3>Best result each month, 2027</h3>
  <div class="pair" id="alog"></div>
 </div></section>
 <script>
@@ -352,11 +353,10 @@ const weeks=[sp(5,15),sp(5,15),sp(5,18),sp(6,18),sp(6,21),sp(6,21),sp(7,24),sp(7
 document.getElementById('log').innerHTML=weeks.map((w,i)=>{
   const d=new Date(2027,0,4+7*i).toLocaleDateString('en-US',{month:'short',day:'numeric'});
   return `<tr><td><input type="checkbox" id="w${i}" aria-label="Week of ${d} done"></td><td>${d}</td><td>${w[0]}</td><td>${w[1]}</td><td>${w[2]}</td><td>${w[3]}</td><td></td></tr>`}).join('');
-const row=(p,i)=>{const d=new Date(2027,0,4+7*i).toLocaleDateString('en-US',{month:'short',day:'numeric'});
-  return `<tr><td>${d}</td><td>${[1,2,3].map(n=>`<input type="checkbox" id="${p}${i}-${n}" aria-label="Week of ${d}, day ${n} done">`).join(' ')}</td><td></td></tr>`};
-const plog=(id,p,last,half=8)=>document.getElementById(id).innerHTML=[0,half].map(o=>`<table class="log"><thead><tr><th>Week of</th><th>3 days</th><th>${last}</th></tr></thead><tbody>${[...Array(half).keys()].map(i=>row(p,i+o)).join('')}</tbody></table>`).join('');
-plog('hlog','h','Milestone, best hold');plog('jlog','j','Milestone, best run');plog('qlog','q-','Step, times I looked',6);plog('alog','a-','Milestone, last bar');
-// Front sheet: same keys as each goal's own log, so a tick shows in both places.
+// Monthly best, to write in by hand. These are the numbers the graph needs.
+const months=(id,unit)=>document.getElementById(id).innerHTML=[0,6].map(o=>`<table class="log"><thead><tr><th>Month</th><th>${unit}</th></tr></thead><tbody>${[...Array(6).keys()].map(i=>`<tr><td>${new Date(2027,o+i,1).toLocaleDateString('en-US',{month:'long'})}</td><td></td></tr>`).join('')}</tbody></table>`).join('');
+months('hlog','Longest hold, no wall (seconds)');months('jlog','Most kicks in a row');months('qlog','Steps from memory (of 8)');months('alog','Bars I can play (of 32)');
+// Weekly checklist. The run box shares its key with the 5K table, so a tick shows in both places.
 document.getElementById('week').innerHTML=weeks.map((w,i)=>{
   const d=new Date(2027,0,4+7*i).toLocaleDateString('en-US',{month:'short',day:'numeric'});
   const box=(k,l,n)=>`<label>${l} <input type="checkbox" data-k="${k}" aria-label="${n}, week of ${d}"></label>`;
