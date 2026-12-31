@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How I did it</title>
+<title>More about this card</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -30,7 +30,7 @@ blockquote p:first-of-type{margin-top:0}blockquote p:last-child{margin-bottom:0}
 </head>
 <body>
 <header class="top"><div class="in">
-  <p class="kicker">How I did it</p>
+  <p class="kicker">More about</p>
   <p><a href="learning.html">See all the cards</a> · <a href="story.html">Read the story</a></p>
 </div></header>
 <main class="story" id="out"><p class="draft">Rough draft, Nov 2026</p><p>Loading…</p></main>
@@ -62,11 +62,11 @@ function md(text) {
 const w = new URLSearchParams(location.search).get('w') || '';
 const outEl = document.getElementById('out');
 const draft = '<p class="draft">Rough draft, Nov 2026</p>';
-if (!/^[a-z0-9-]+$/.test(w)) outEl.innerHTML = draft + '<p>Pick a card on the <a href="learning.html">cards page</a> and follow its “How I did it” link.</p>';
+if (!/^[a-z0-9-]+$/.test(w)) outEl.innerHTML = draft + '<p>Pick a card on the <a href="learning.html">cards page</a> and follow its “More” link.</p>';
 else fetch('notes/' + w + '.md').then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
   outEl.innerHTML = draft + md(t);
   const h1 = outEl.querySelector('h1');
-  if (h1) document.title = 'How I did it: ' + h1.textContent;
+  if (h1) document.title = h1.textContent;
 }).catch(() => { outEl.innerHTML = draft + '<p>This write-up isn’t ready yet. <a href="learning.html">Back to the cards</a></p>'; });
 </script>
 </body>

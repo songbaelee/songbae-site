@@ -2,10 +2,6 @@
 
 2024 · ChatGPT · Once was enough
 
-## What I wanted
-
-All I used AI for at USAID: making up funny movie plots and trading them by email with Yasser Toor and Rebecca Egan.
-
 ## What I made
 
 One of the plots, as ChatGPT wrote it:
