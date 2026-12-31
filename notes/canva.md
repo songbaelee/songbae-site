@@ -10,7 +10,7 @@ ChatGPT suggested turning it into a carousel, a post people swipe through one sl
 
 ## What I worked on
 
-- **"SMB, SME, MSME… What's the Difference, and Why It Matters"** (May 2025): seven slides. One of them said: "When we blur the language, we blur the solutions."
+- **"SMB, SME, MSME… What's the Difference, and Why It Matters"** (May 2025): seven slides ([see the post](https://lnkd.in/p/eR6pTY-W)). One of them said: "When we blur the language, we blur the solutions."
 - **Mapping agri-SME finance data** (June 2025): four slides planned, including a diagram of how capital flows through the sector and a table of data sources.
 
 ## Making slides in bulk
