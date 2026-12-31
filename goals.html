@@ -35,6 +35,8 @@ td{font-variant-numeric:tabular-nums}
 ol,ul{margin:0;padding-left:22px}li{margin:4px 0}
 p{margin:8px 0}
 input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);vertical-align:-4px}
+.miles td:first-child+td+td{white-space:nowrap}
+.miles th:last-child,.miles td:last-child{width:13%}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 40px}
 .pair .log th:last-child,.pair .log td:last-child{width:40%}
 .log th,.log td{white-space:nowrap}
@@ -110,32 +112,39 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);
 <section class="sheet" id="hand"><div class="in">
  <div class="head"><h2>Freestanding handstand for 10 seconds</h2><button data-print="hand">Print this page</button></div>
  <dl class="facts">
-  <div><dt>2026</dt><dd>1 min on the wall</dd></div>
+  <div><dt>Starting point</dt><dd>1 min on the wall</dd></div>
   <div><dt>Goal</dt><dd>10 sec, no wall</dd></div>
-  <div><dt>Practice</dt><dd>10 min, 3 days a week</dd></div>
+  <div><dt>Practice</dt><dd>10 min, 4 days</dd></div>
   <div><dt>Finish by</dt><dd>Dec 31, 2027</dd></div>
  </dl>
+ <h3>Milestones</h3>
+ <p>Move on when you reach one, however long it takes. You can work on 1, 2 and 3 together.</p>
+ <div class="scroll"><table class="miles"><thead><tr><th>Done</th><th>No.</th><th>Skill</th><th>You've got it when you can</th><th>Date</th></tr></thead><tbody>
+  <tr><td><input type="checkbox" id="m1" aria-label="Milestone 1 reached"></td><td>1</td><td>Back to the wall</td><td>Float your heels off the wall for 3 seconds, 5 times in a row</td><td></td></tr>
+  <tr><td><input type="checkbox" id="m2" aria-label="Milestone 2 reached"></td><td>2</td><td>Facing the wall</td><td>Float your toes off the wall for 3 seconds, 5 times in a row</td><td></td></tr>
+  <tr><td><input type="checkbox" id="m3" aria-label="Milestone 3 reached"></td><td>3</td><td>Safe exit</td><td>Turn out sideways to either side, 5 clean ones each</td><td></td></tr>
+  <tr><td><input type="checkbox" id="m4" aria-label="Milestone 4 reached"></td><td>4</td><td>Soft kick-up</td><td>Kick up and touch the wall gently, 8 times out of 10</td><td></td></tr>
+  <tr><td><input type="checkbox" id="m5" aria-label="Milestone 5 reached"></td><td>5</td><td>Wall as backup</td><td>Hold 3 seconds without touching the wall, 5 times out of 10</td><td></td></tr>
+  <tr><td><input type="checkbox" id="m6" aria-label="Milestone 6 reached"></td><td>6</td><td>Open floor</td><td>Hold 3 seconds</td><td></td></tr>
+  <tr><td><input type="checkbox" id="m7" aria-label="Milestone 7 reached"></td><td>7</td><td>Open floor</td><td>Hold 5 seconds</td><td></td></tr>
+  <tr><td><input type="checkbox" id="m8" aria-label="Milestone 8 reached"></td><td>8</td><td>Open floor</td><td>Hold 10 seconds on 3 different days</td><td></td></tr>
+ </tbody></table></div>
  <h3>Each practice</h3>
  <ol>
-  <li><b>Warm up</b> wrists and shoulders for 2 minutes.</li>
-  <li><b>Wall hold, facing the wall:</b> 2 holds of 30 seconds. Arms straight, push tall through the shoulders.</li>
-  <li><b>Toe pulls, back to the wall:</b> press your fingertips into the floor until your heels float off the wall. Hold 1 to 3 seconds, then let them settle back. 2 sets of 5.</li>
-  <li><b>Kick-ups with no wall:</b> kick more gently than you do at the wall, and pause with your legs split before you close them. 5 tries a day through March, 10 from April, 15 from July.</li>
+  <li><b>Warm up</b> wrists and shoulders for 2 minutes, then do one 20-second wall hold.</li>
+  <li><b>Work on your current milestone</b> for about 8 minutes, resting between tries:
+   <ul>
+    <li><b>Milestone 1:</b> press your fingertips into the floor until your heels leave the wall.</li>
+    <li><b>Milestone 2:</b> shift your weight toward your fingers until your toes leave the wall. Don't push off with your toes.</li>
+    <li><b>Milestone 3:</b> from a low kick, turn and step down sideways like a cartwheel.</li>
+    <li><b>Milestones 4 and 5:</b> kick gently and pause with your legs split. For 5, set your hands a little farther out, so your heels touch only if you tip over.</li>
+    <li><b>Milestones 6 to 8:</b> 10 to 20 tries on grass or a mat, with about 7 feet clear all around.</li>
+   </ul></li>
+  <li><b>Stop</b> when your arms start to bend or your wrists hurt.</li>
  </ol>
- <p>Stop when your arms start to bend. Use grass or a mat, with about 7 feet clear all around.</p>
- <h3>How to balance</h3>
- <table><tbody>
-  <tr><td>Tipping over</td><td>Dig in with your fingertips. If that doesn't stop it, turn out sideways like a cartwheel.</td></tr>
-  <tr><td>Falling back to your feet</td><td>Press into the heels of your hands and lean your shoulders slightly forward.</td></tr>
- </tbody></table>
- <h3>Week by week, January to June 2027</h3>
+ <p><b>Tipping over:</b> dig in with your fingertips, or turn out sideways. <b>Falling back to your feet:</b> press into the heels of your hands.</p>
+ <h3>Practice log, first 16 weeks of 2027</h3>
  <div class="pair" id="hlog"></div>
- <h3>Checkpoints</h3>
- <table><tbody>
-  <tr><td><input type="checkbox" id="k1" aria-label="March 31 done"></td><td>March 31, 2027</td><td>3 seconds. If you're not there, add a fourth day.</td></tr>
-  <tr><td><input type="checkbox" id="k2" aria-label="June 30 done"></td><td>June 30, 2027</td><td>5 seconds</td></tr>
-  <tr><td><input type="checkbox" id="k3" aria-label="December 31 done"></td><td>December 31, 2027</td><td>10 seconds</td></tr>
- </tbody></table>
 </div></section>
 <script>
 // [rounds, each round, easy minutes, total minutes]
@@ -146,8 +155,8 @@ document.getElementById('log').innerHTML=weeks.map((w,i)=>{
   const d=new Date(2027,0,4+7*i).toLocaleDateString('en-US',{month:'short',day:'numeric'});
   return `<tr><td><input type="checkbox" id="w${i}" aria-label="Week of ${d} done"></td><td>${d}</td><td>${w[0]}</td><td>${w[1]}</td><td>${w[2]}</td><td>${w[3]}</td><td></td></tr>`}).join('');
 const hrow=i=>{const d=new Date(2027,0,4+7*i).toLocaleDateString('en-US',{month:'short',day:'numeric'});
-  return `<tr><td>${d}</td><td>${[1,2,3].map(n=>`<input type="checkbox" id="h${i}-${n}" aria-label="Week of ${d}, day ${n} done">`).join(' ')}</td><td></td></tr>`};
-document.getElementById('hlog').innerHTML=[0,13].map(o=>`<table class="log"><thead><tr><th>Week of</th><th>3 days</th><th>Best hold (sec)</th></tr></thead><tbody>${[...Array(13).keys()].map(i=>hrow(i+o)).join('')}</tbody></table>`).join('');
+  return `<tr><td>${d}</td><td>${[1,2,3,4].map(n=>`<input type="checkbox" id="h${i}-${n}" aria-label="Week of ${d}, day ${n} done">`).join(' ')}</td><td></td></tr>`};
+document.getElementById('hlog').innerHTML=[0,8].map(o=>`<table class="log"><thead><tr><th>Week of</th><th>4 days</th><th>Milestone, best hold</th></tr></thead><tbody>${[...Array(8).keys()].map(i=>hrow(i+o)).join('')}</tbody></table>`).join('');
 // Ticks are remembered in this browser only.
 let ticks={};try{ticks=JSON.parse(localStorage.getItem('goals2027'))||{}}catch(e){}
 document.querySelectorAll('input[type=checkbox]').forEach(c=>{
