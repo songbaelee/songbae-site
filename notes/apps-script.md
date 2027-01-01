@@ -2,24 +2,38 @@
 
 Jul 2025 · ChatGPT, then Gemini
 
-## How I did it
+## Why I made it
 
-"Google app script" was already on my to-do list in June 2025, under "To learn." I made two versions on the same afternoon, July 1, 2025.
+Before this, saving an email took two steps: print it to a PDF, then upload the PDF to Google Drive. I wanted one button that did both. I also wanted to learn a little about how something like this gets made. "Google app script" was already on my to-do list, under "To learn."
 
-### Version 1, with ChatGPT (started 2:36 PM)
+## What Google Apps Script is
 
-- I asked for a button in Gmail, instead of something that saves emails automatically.
-- ChatGPT gave me the code and the settings to paste into Google Apps Script.
-- I had to find the settings file (appsscript.json) and put the ID of my Google Drive folder in the code.
-- Google showed a warning that named me as the developer.
-- Then I got this error: "TypeError: redeclaration of const FOLDER_ID." I told ChatGPT, "Will try in Gemini."
+[Google Apps Script](https://developers.google.com/apps-script/overview) is Google's tool for adding your own features to Gmail, Drive, Docs and Sheets with small programs. You write (or paste) the code in your browser, and it runs on Google's computers, so there's nothing to install.
 
-### Version 2, finished with Gemini (started 3:24 PM)
+## What the LLM does, and what you do
 
-- I started a new project instead of fixing the first one.
-- This version makes its own "Gmail PDFs" folder, so it doesn't need a folder ID.
-- It saved its first PDF at 4:08 PM.
+**The LLM writes two things:** the code, and a settings file that tells Google this is a Gmail add-on and what it's allowed to open.
 
-## What I can't find
+**You do the rest:** say what you want, paste both pieces in, give permission, try it, and tell the LLM what went wrong.
 
-My Gemini chat is gone. The oldest one I still have is from July 13, 2025, so I don't know exactly what I asked.
+## How to do it
+
+- **Step 1: Ask the LLM.** Say you want a Gmail add-on, made with Google Apps Script, with a button that saves the open email as a PDF to Google Drive. Ask for the code and the settings file (appsscript.json).
+- **Step 2: Start a project.** Go to [script.google.com](https://script.google.com) and click New project.
+- **Step 3: Paste in the code.** Replace what's already there, so nothing is in there twice.
+- **Step 4: Paste in the settings.** The settings file is hidden at first. In Project Settings, check the box to show "appsscript.json" in the editor. Then open that file, replace what's in it, and save.
+- **Step 5: Install it.** Click Deploy, then Test deployments, then Install.
+- **Step 6: Try it.** Refresh Gmail, open an email and click the add-on's icon on the right. Google will ask for permission, with a warning that names you as the developer, because you are.
+- **Step 7: If you get an error,** paste it into the LLM and ask for a fix. Or do what I did, and try another LLM.
+
+## What the code does
+
+- When you open an email, it shows a "Save to Google Drive" button in the side panel.
+- When you click the button, it reads that email and uses the subject line as the file name.
+- It turns the email into a PDF.
+- It looks for a "Gmail PDFs" folder in Google Drive, and makes one if it isn't there.
+- It saves the PDF there and shows a message that it worked, or what went wrong.
+
+## How it went for me
+
+I made two versions on the same afternoon, July 1, 2025. ChatGPT's version stopped with this error: "TypeError: redeclaration of const FOLDER_ID." Instead of fixing it, I started a new project and finished with Gemini. About 45 minutes later, it saved its first PDF. My Gemini chat is gone, so I don't know exactly what I asked.
