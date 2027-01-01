@@ -1,4 +1,4 @@
-# Canva for LinkedIn graphics
+# Canva (for LinkedIn)
 
 May – Sep 2025 · ChatGPT
 
