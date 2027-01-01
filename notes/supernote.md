@@ -10,7 +10,7 @@ In December 2025, I asked Gemini for a free app that could read my messy handwri
 - **Paper or a system:** reMarkable fit me better when I only wanted to replace paper. But I was getting into Airtable, Notion and HubSpot, and Supernote fit that better.
 - **A simple CRM:** in the end, I saw a digital notebook as a version of a CRM.
 
-Gemini called reMarkable a "dead end" for data. I told it, "So harsh!"
+Gemini called reMarkable a "dead end" for data.
 
 ## Comparison to reMarkable
 
