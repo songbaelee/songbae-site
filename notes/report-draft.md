@@ -20,3 +20,7 @@ The 200-page draft was one stop along the way. How I use LLMs to write has kept 
 ### This website
 
 Claude wrote this whole website.
+
+### Where I am now
+
+Things keep changing, but this is the point I'm at now: I like to either write something completely by myself, or have an LLM write the whole thing.
