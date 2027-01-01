@@ -9,7 +9,7 @@ In January 2026, a couple of months after I used Notion, I asked Gemini how it c
 - **Notion is top-down.** You create a structure first, then put your information into it.
 - **Obsidian is a digital brain.** You link your thoughts together instead of filing them.
 
-I said Obsidian sounded more like a competitor for my Supernote. Gemini's answer was my favorite part:
+I said Obsidian sounded more like a competitor for my Supernote. Gemini put it this way:
 
 - **Supernote** is meant to replace paper.
 - **Obsidian** is meant to replace the filing cabinet.
