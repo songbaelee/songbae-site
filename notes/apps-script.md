@@ -4,7 +4,7 @@ Jul 2025 · ChatGPT, then Gemini
 
 ## Why I made it
 
-Before this, saving an email took two steps: print it to a PDF, then upload the PDF to Google Drive. I wanted one button that did both. I also wanted to learn a little about how something like this gets made. "Google app script" was already on my to-do list, under "To learn."
+Before this, saving an email took two steps: print it to a PDF, then upload the PDF to Google Drive. I wanted one button that did both. I also wanted to learn a little about how something like this gets made.
 
 ## What Google Apps Script is
 

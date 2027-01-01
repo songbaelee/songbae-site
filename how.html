@@ -37,8 +37,10 @@ blockquote p:first-of-type{margin-top:0}blockquote p:last-child{margin-bottom:0}
 <script>
 // Each write-up is a Markdown file in notes/, opened as how.html?w=<file name without .md>
 const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+// Links to other sites open in a new tab; links within songbae.com stay in this one
+const tab = u => /^https?:/.test(u) && !/^https?:\/\/(www\.)?songbae\.com(\/|$)/.test(u) ? ' target="_blank" rel="noopener"' : '';
 const inline = s => esc(s)
-  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => `<a href="${u}"${tab(u)}>${t}</a>`)
   .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
   .replace(/\*([^*]+)\*/g, '<i>$1</i>');
 function md(text) {
