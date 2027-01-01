@@ -39,3 +39,13 @@ Before this, saving an email took two steps: print it to a PDF, then upload the 
 I made two versions on the same afternoon, July 1, 2025. ChatGPT's version stopped with this error: "TypeError: redeclaration of const FOLDER_ID." Instead of fixing it, I started a new project and finished with Gemini. About 45 minutes later, it saved its first PDF.
 
 I don't know exactly what I asked, because I couldn't find the chat. [Gemini deletes chats after 18 months](https://support.google.com/gemini/answer/13278892) unless you change the setting, and this one was from 18 months ago. If you want to keep your old chats, change that setting.
+
+## What I tried next
+
+- **Financial reports (February 2026):** I tried to make something that would pull the data out of financial reports and into a Google Sheet. It got too complicated, so I gave up.
+- **Calendars (May 2026):** my work and personal calendars weren't syncing properly, and I tried to fix that. It never worked.
+- **Contacts (December 2026):** this one works. Every night, it copies my Google contacts into a Sheet, so I can ask about them in a chat. Google lets you query contacts, but only some of the fields, and I mostly wanted to search my notes.
+
+## What's different now
+
+In 2025, I had to copy and paste the code myself. Now [Gemini can write it right in Google's editor](https://workspaceupdates.googleblog.com/2026/11/customize-and-extend-workspace-with-apps-script.html), if you have a paid plan, and you approve each change. And Claude has used Apps Script in the background for me, and I didn't even realize it.
