@@ -14,5 +14,5 @@ Gemini called reMarkable a "dead end" for data.
 
 ## Comparison to reMarkable
 
-- **Finding things later:** Supernote has headings, keywords, stars and links between notes. reMarkable has folders and tags, and [searching your handwriting takes a subscription](https://support.remarkable.com/articles/Knowledge/About-Connect-Subscription).
+- **Finding things later:** Supernote has headings, keywords, stars and links between notes. reMarkable has folders and tags. It can turn your handwriting into text for free, but [searching your handwriting takes a subscription](https://support.remarkable.com/articles/Knowledge/Handwriting-search).
 - **Subscription:** Supernote doesn't have one. reMarkable works without one, but with [limited cloud syncing](https://blog.remarkable.com/blog/big-changes-are-coming-to-the-remarkable-ecosystem).
