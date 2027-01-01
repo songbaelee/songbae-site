@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Search Tracker: my first Claude artifact</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f7fa;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2em;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            background: #f8f9fa;
+            padding: 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #495057;
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+        
+        .controls {
+            padding: 20px;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .btn:hover {
+            background: #218838;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .filter-select {
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            text-align: left;
+            padding: 12px 8px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+            position: sticky;
+            top: 0;
+        }
+        
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .status {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .status-applied { background: #e3f2fd; color: #1976d2; }
+        .status-interviewing { background: #fff3e0; color: #f57c00; }
+        .status-offer { background: #e8f5e8; color: #388e3c; }
+        .status-rejected { background: #ffebee; color: #d32f2f; }
+        .status-withdrawn { background: #f3e5f5; color: #7b1fa2; }
+        
+        .priority {
+            font-weight: bold;
+        }
+        
+        .priority-high { color: #d32f2f; }
+        .priority-medium { color: #f57c00; }
+        .priority-low { color: #388e3c; }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #495057;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 8px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            height: 60px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .close {
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: #000;
+        }
+        
+        .actions {
+            white-space: nowrap;
+        }
+        
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .btn-info {
+            background: #17a2b8;
+        }
+        
+        .btn-info:hover {
+            background: #138496;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Job Search Tracker</h1>
+        </div>
+        
+        <p style="margin:0;padding:12px 20px;font-size:14px;color:#495057;border-bottom:1px solid #dee2e6">A copy of my first Claude artifact, from August 2025. The jobs are made up. Anything you add stays in your own browser. <a href="how.html?w=job-tracker">Back to the story behind it</a></p>
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="totalJobs">0</div>
+                <div class="stat-label">Total Applications</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="interviewCount">0</div>
+                <div class="stat-label">Interviews</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="offerCount">0</div>
+                <div class="stat-label">Offers</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="responseRate">0%</div>
+                <div class="stat-label">Response Rate</div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn" onclick="openModal()">+ Add New Job</button>
+            <button class="btn btn-secondary" onclick="exportData()">📊 Export Data</button>
+            <select class="filter-select" id="statusFilter" onchange="filterJobs()">
+                <option value="all">All Statuses</option>
+                <option value="applied">Applied</option>
+                <option value="interviewing">Interviewing</option>
+                <option value="offer">Offer</option>
+                <option value="rejected">Rejected</option>
+                <option value="withdrawn">Withdrawn</option>
+            </select>
+            <select class="filter-select" id="priorityFilter" onchange="filterJobs()">
+                <option value="all">All Priorities</option>
+                <option value="high">High Priority</option>
+                <option value="medium">Medium Priority</option>
+                <option value="low">Low Priority</option>
+            </select>
+        </div>
+        
+        <div class="table-container">
+            <table id="jobTable">
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Position</th>
+                        <th>Status</th>
+                        <th>Priority</th>
+                        <th>Applied Date</th>
+                        <th>Last Contact</th>
+                        <th>Next Action</th>
+                        <th>Notes</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="jobTableBody">
+                    <!-- Jobs will be added here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Modal for adding/editing jobs -->
+    <div id="jobModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Job Application</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <form id="jobForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="company">Company *</label>
+                        <input type="text" id="company" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="position">Position *</label>
+                        <input type="text" id="position" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status">
+                            <option value="applied">Applied</option>
+                            <option value="interviewing">Interviewing</option>
+                            <option value="offer">Offer</option>
+                            <option value="rejected">Rejected</option>
+                            <option value="withdrawn">Withdrawn</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="priority">Priority</label>
+                        <select id="priority">
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="appliedDate">Applied Date</label>
+                        <input type="date" id="appliedDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="lastContact">Last Contact</label>
+                        <input type="date" id="lastContact">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobUrl">Job Posting URL</label>
+                        <input type="url" id="jobUrl" placeholder="https://...">
+                    </div>
+                    <div class="form-group">
+                        <label for="salary">Salary Range</label>
+                        <input type="text" id="salary" placeholder="$70k-90k">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nextAction">Next Action</label>
+                        <input type="text" id="nextAction" placeholder="Follow up, prepare for interview, etc.">
+                    </div>
+                    <div class="form-group">
+                        <label for="contact">Contact Person</label>
+                        <input type="text" id="contact" placeholder="Recruiter name/email">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">Notes</label>
+                    <textarea id="notes" placeholder="Interview notes, requirements, company culture, etc."></textarea>
+                </div>
+                
+                <div style="text-align: right; margin-top: 20px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn">Save Job</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        let jobs = [];
+        let editingIndex = -1;
+        
+        // Load data from memory
+        function loadJobs() {
+            const saved = localStorage.getItem('jobSearchData');
+            if (saved) {
+                jobs = JSON.parse(saved);
+                renderJobs();
+                updateStats();
+            }
+        }
+        
+        // Save data to memory
+        function saveJobs() {
+            localStorage.setItem('jobSearchData', JSON.stringify(jobs));
+        }
+        
+        function openModal(index = -1) {
+            editingIndex = index;
+            const modal = document.getElementById('jobModal');
+            const form = document.getElementById('jobForm');
+            const title = document.getElementById('modalTitle');
+            
+            if (index >= 0) {
+                title.textContent = 'Edit Job Application';
+                const job = jobs[index];
+                document.getElementById('company').value = job.company;
+                document.getElementById('position').value = job.position;
+                document.getElementById('status').value = job.status;
+                document.getElementById('priority').value = job.priority;
+                document.getElementById('appliedDate').value = job.appliedDate;
+                document.getElementById('lastContact').value = job.lastContact;
+                document.getElementById('jobUrl').value = job.jobUrl || '';
+                document.getElementById('salary').value = job.salary || '';
+                document.getElementById('nextAction').value = job.nextAction || '';
+                document.getElementById('contact').value = job.contact || '';
+                document.getElementById('notes').value = job.notes || '';
+            } else {
+                title.textContent = 'Add New Job Application';
+                form.reset();
+                document.getElementById('appliedDate').value = new Date().toISOString().split('T')[0];
+            }
+            
+            modal.style.display = 'block';
+        }
+        
+        function closeModal() {
+            document.getElementById('jobModal').style.display = 'none';
+            document.getElementById('jobForm').reset();
+            editingIndex = -1;
+        }
+        
+        document.getElementById('jobForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const jobData = {
+                company: document.getElementById('company').value,
+                position: document.getElementById('position').value,
+                status: document.getElementById('status').value,
+                priority: document.getElementById('priority').value,
+                appliedDate: document.getElementById('appliedDate').value,
+                lastContact: document.getElementById('lastContact').value,
+                jobUrl: document.getElementById('jobUrl').value,
+                salary: document.getElementById('salary').value,
+                nextAction: document.getElementById('nextAction').value,
+                contact: document.getElementById('contact').value,
+                notes: document.getElementById('notes').value,
+                dateAdded: new Date().toISOString()
+            };
+            
+            if (editingIndex >= 0) {
+                jobs[editingIndex] = { ...jobs[editingIndex], ...jobData };
+            } else {
+                jobs.push(jobData);
+            }
+            
+            saveJobs();
+            renderJobs();
+            updateStats();
+            closeModal();
+        });
+        
+        function deleteJob(index) {
+            if (confirm('Are you sure you want to delete this job application?')) {
+                jobs.splice(index, 1);
+                saveJobs();
+                renderJobs();
+                updateStats();
+            }
+        }
+        
+        function renderJobs() {
+            const tbody = document.getElementById('jobTableBody');
+            const statusFilter = document.getElementById('statusFilter').value;
+            const priorityFilter = document.getElementById('priorityFilter').value;
+            
+            let filteredJobs = jobs;
+            
+            if (statusFilter !== 'all') {
+                filteredJobs = filteredJobs.filter(job => job.status === statusFilter);
+            }
+            
+            if (priorityFilter !== 'all') {
+                filteredJobs = filteredJobs.filter(job => job.priority === priorityFilter);
+            }
+            
+            tbody.innerHTML = '';
+            
+            filteredJobs.forEach((job, index) => {
+                const originalIndex = jobs.indexOf(job);
+                const row = document.createElement('tr');
+                
+                const formatDate = (dateStr) => {
+                    if (!dateStr) return '-';
+                    return new Date(dateStr).toLocaleDateString();
+                };
+                
+                const truncate = (str, length = 50) => {
+                    if (!str) return '-';
+                    return str.length > length ? str.substring(0, length) + '...' : str;
+                };
+                
+                row.innerHTML = `
+                    <td><strong>${job.company}</strong></td>
+                    <td>${job.position}</td>
+                    <td><span class="status status-${job.status}">${job.status.charAt(0).toUpperCase() + job.status.slice(1)}</span></td>
+                    <td><span class="priority priority-${job.priority}">${job.priority.charAt(0).toUpperCase() + job.priority.slice(1)}</span></td>
+                    <td>${formatDate(job.appliedDate)}</td>
+                    <td>${formatDate(job.lastContact)}</td>
+                    <td>${truncate(job.nextAction, 30)}</td>
+                    <td>${truncate(job.notes, 40)}</td>
+                    <td class="actions">
+                        <button class="btn btn-info btn-sm" onclick="openModal(${originalIndex})">Edit</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteJob(${originalIndex})">Delete</button>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+        
+        function filterJobs() {
+            renderJobs();
+        }
+        
+        function updateStats() {
+            const total = jobs.length;
+            const interviews = jobs.filter(job => job.status === 'interviewing').length;
+            const offers = jobs.filter(job => job.status === 'offer').length;
+            const responded = jobs.filter(job => job.status !== 'applied').length;
+            const responseRate = total > 0 ? Math.round((responded / total) * 100) : 0;
+            
+            document.getElementById('totalJobs').textContent = total;
+            document.getElementById('interviewCount').textContent = interviews;
+            document.getElementById('offerCount').textContent = offers;
+            document.getElementById('responseRate').textContent = responseRate + '%';
+        }
+        
+        function exportData() {
+            if (jobs.length === 0) {
+                alert('No data to export!');
+                return;
+            }
+            
+            const headers = ['Company', 'Position', 'Status', 'Priority', 'Applied Date', 'Last Contact', 'Next Action', 'Contact', 'Salary', 'Job URL', 'Notes'];
+            const csvContent = [
+                headers.join(','),
+                ...jobs.map(job => [
+                    job.company,
+                    job.position,
+                    job.status,
+                    job.priority,
+                    job.appliedDate || '',
+                    job.lastContact || '',
+                    job.nextAction || '',
+                    job.contact || '',
+                    job.salary || '',
+                    job.jobUrl || '',
+                    (job.notes || '').replace(/,/g, ';')
+                ].map(field => `"${field}"`).join(','))
+            ].join('\n');
+            
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `job-search-tracker-${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('jobModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+        
+        // Initialize
+        loadJobs();
+        
+        // Made-up examples, shown on a first visit (the original opened with a real application)
+        if (jobs.length === 0) {
+            jobs = [
+                { company: 'Example Foundation', position: 'Director, Impact Investing', status: 'interviewing', priority: 'high', appliedDate: '2025-08-20', lastContact: '2025-08-26', nextAction: 'Prepare for interview', notes: 'Made-up example' },
+                { company: 'Sample Capital', position: 'Fund Manager', status: 'applied', priority: 'medium', appliedDate: '2025-08-27', lastContact: '', nextAction: 'Follow up', notes: 'Made-up example' },
+                { company: 'Anytown Loan Fund', position: 'Lending Director', status: 'rejected', priority: 'low', appliedDate: '2025-08-05', lastContact: '2025-08-19', nextAction: '', notes: 'Made-up example' }
+            ];
+        }
+        saveJobs();
+        renderJobs();
+        updateStats();
+    </script>
+</body>
+</html>
