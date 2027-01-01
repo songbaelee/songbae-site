@@ -271,25 +271,31 @@ function show(id) {
   document.getElementById('dl').innerHTML = [x.link ? `<a href="${esc(x.link)}"${tab(x.link)}>${esc(x.link.replace(/^https?:\/\//, ''))}</a>` : '', x.link2 ? `<a href="${esc(x.link2)}"${tab(x.link2)}>${esc(x.link2label || x.link2)}</a>` : '', x.how ? `<a href="how.html?w=${esc(x.how)}">${esc(x.howLabel || 'More')} →</a>` : ''].filter(Boolean).join(' · ');
   drawer.classList.add('open');
 }
+// Keep the open card in the address, so the browser's Back button works: a link in a note adds a step, anything else updates the current one
+const urlFor = id => location.pathname + (id ? '?card=' + encodeURIComponent(DATA[id - 1].name) : '') + '#' + current;
+function remember(id, step) { try { history[step ? 'pushState' : 'replaceState'](null, '', urlFor(id)); } catch (e) {} }
+function hide() { drawer.classList.remove('open'); if (selected) selected.classList.remove('sel'); }
+const cardInUrl = () => DATA.find(d => d.name === new URLSearchParams(location.search).get('card'));
+addEventListener('popstate', () => { const hit = cardInUrl(); if (hit) show(hit.id); else hide(); });
 document.getElementById('q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); layout(); });
 document.querySelector('.views').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setView(b.dataset.v); });
-board.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) show(+c.dataset.id); });
+board.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) { show(+c.dataset.id); remember(+c.dataset.id); } });
 // A note can link to another card (https://songbae.com/learning.html?card=<exact name>); open it here without reloading
 document.getElementById('dn').addEventListener('click', e => {
   const a = e.target.closest('a');
   if (!a || a.pathname !== '/learning.html' || e.ctrlKey || e.metaKey || e.shiftKey) return;
   const hit = DATA.find(d => d.name === new URLSearchParams(a.search).get('card'));
   if (!hit) return;
-  e.preventDefault(); show(hit.id); cards[hit.id - 1].scrollIntoView({block: 'center'});
+  e.preventDefault(); show(hit.id); remember(hit.id, true); cards[hit.id - 1].scrollIntoView({block: 'center'});
 });
-document.getElementById('close').addEventListener('click', () => { drawer.classList.remove('open'); if (selected) selected.classList.remove('sel'); });
+document.getElementById('close').addEventListener('click', () => { hide(); remember(null); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('close').click(); });
 const ro = new ResizeObserver(() => layout());
 ro.observe(document.querySelector('.wrap'));
 const start = (location.hash || '').slice(1);
 setView(VIEWS[start] ? start : 'time');
 const wantCard = new URLSearchParams(location.search).get('card');
-if (wantCard) { document.getElementById('back').hidden = false; const hit = DATA.find(d => d.name === wantCard); if (hit) setTimeout(() => show(hit.id), 450); }
+if (wantCard) { document.getElementById('back').hidden = !document.referrer.includes('/milestones.html'); const hit = cardInUrl(); if (hit) setTimeout(() => show(hit.id), 450); }
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (VIEWS[h] && h !== current) setView(h); });
 }
 </script>
