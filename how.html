@@ -63,7 +63,7 @@ const w = new URLSearchParams(location.search).get('w') || '';
 const outEl = document.getElementById('out');
 const draft = '<p class="draft">Rough draft</p>';
 if (!/^[a-z0-9-]+$/.test(w)) outEl.innerHTML = draft + '<p>Pick a card on the <a href="learning.html">cards page</a> and follow its “More” link.</p>';
-else fetch('notes/' + w + '.md').then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
+else fetch('notes/' + w + '.md', {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
   outEl.innerHTML = draft + md(t);
   const h1 = outEl.querySelector('h1');
   if (h1) document.title = h1.textContent;
