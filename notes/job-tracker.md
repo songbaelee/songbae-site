@@ -4,7 +4,7 @@
 
 ## The artifact
 
-In August 2025, I made [my first Claude artifact](https://claude.ai/public/artifacts/28e33def-b63b-4442-b720-2446a53bd4a7): a small web page for tracking job applications. It had a form for adding jobs, filters for status and priority, and counts of applications, interviews and offers at the top.
+In August 2025, I made [my first Claude artifact](https://claude.ai/artifact/GtvWtMXchBBmd4VFBbQNic): a small web page for tracking job applications. It had a form for adding jobs, filters for status and priority, and counts of applications, interviews and offers at the top.
 
 ## What I used instead
 
