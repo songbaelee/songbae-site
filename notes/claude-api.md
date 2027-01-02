@@ -17,3 +17,7 @@ Using Claude this way isn't part of a regular subscription. You put money in an 
 ## Some of it is a guess
 
 The instructions the page sent to Claude said to never leave the average size of a fund's investments blank, and to "always provide a best guess." So not everything on the chart is something a fund disclosed.
+
+## Where did I put it?
+
+I was saving things in different places, and I couldn't remember where. This is from my notes on this project: "where is the HTML file hosted? Ahhhh, saved html on Cloudflare." It's similar to how I can't remember which LLM I was using for a particular project. That's one reason writing all of this down will be helpful.
