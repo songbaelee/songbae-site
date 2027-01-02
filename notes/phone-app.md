@@ -13,4 +13,4 @@ The neighborhood we used to live in had a tree map. On January 8, 2026, I asked 
 
 ## What it does
 
-You take a picture of a tree, and add its location and species. The app shows all the trees on a map and in a list.
+You take a picture of a tree, and add its location and species. The app shows all the trees on a map and in a list. The free version only allows 10 users.
