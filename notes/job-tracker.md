@@ -1,6 +1,6 @@
 # Claude artifact (job tracker)
 
-2025 – Mar 2026 · Claude
+Aug 2025 – Mar 2026 · Claude
 
 ## The artifact
 
