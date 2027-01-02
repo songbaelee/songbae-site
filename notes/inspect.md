@@ -4,10 +4,7 @@ Dec 2025 – Jan 2026 · Gemini and ChatGPT
 
 ## What all that code is
 
-When you open a website, it sends your computer a set of instructions, and your browser turns them into the page you see. Right-click on a page and there are two ways to look at them:
-
-- **View page source** shows the instructions as the website sent them. You can only read it.
-- **Inspect** shows the page as it is right now, including anything that changed after it loaded. Point to a line of code and it highlights that part of the page. You can also change things.
+When you open a website, it sends your computer a set of instructions, and your browser turns them into the page you see. Inspect lets you look at those instructions and even change them. ([More on how it works](https://songbae.com/how.html?w=how-tools-work), including how it's different from View page source.)
 
 ## Try it
 

@@ -31,7 +31,7 @@ I gave the same prompt to three LLMs, asking for a simple Venn diagram, and Gemi
 - **Google Colab:** a free place to run code in your browser, with nothing to install. Gemini wrote the code (in Python). It reads the Sheet and draws the video.
 - **To change the video,** you change a number in the Sheet and run the code again.
 
-It's a little like [Apps Script](https://songbae.com/learning.html?card=Apps%20Script%20%28Gmail%20to%20PDF%29): in both, an LLM writes code, you paste it into a Google page, and Google's computers run it. Apps Script is for adding things to Gmail, Docs and Sheets. Colab is more for working with data and making charts.
+It's a little like Apps Script. [Here's how they compare](https://songbae.com/how.html?w=how-tools-work).
 
 ## If you want to make one
 

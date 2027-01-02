@@ -8,7 +8,7 @@ Before this, saving an email took two steps: print it to a PDF, then upload the 
 
 ## What Google Apps Script is
 
-[Google Apps Script](https://developers.google.com/apps-script/overview) is Google's tool for adding your own features to Gmail, Drive, Docs and Sheets with small programs. You write (or paste) the code in your browser, and it runs on Google's computers, so there's nothing to install.
+[Google Apps Script](https://developers.google.com/apps-script/overview) is Google's tool for adding your own features to Gmail, Drive, Docs and Sheets with small programs. You write (or paste) the code in your browser, and it runs on Google's computers, so there's nothing to install. [Here's how it compares to Colab](https://songbae.com/how.html?w=how-tools-work).
 
 ## What the LLM does, and what you do
 
