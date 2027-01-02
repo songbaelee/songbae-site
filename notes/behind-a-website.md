@@ -6,9 +6,9 @@ Plain explanations of what makes a website work and how it gets its information,
 
 | | What it is | My card |
 |---|---|---|
-| **Domain name** | The name people type in, like songbae.com. You rent it; you never really own it. In my notes I called it the "label on front door." | [songbae.com](https://songbae.com/learning.html?card=songbae.com%20on%20my%20own%20domain) |
-| **DNS** | The directory that tells browsers which computer a name points to | [songbae.com](https://songbae.com/learning.html?card=songbae.com%20on%20my%20own%20domain) |
-| **Hosting** | The computer where the website's files sit | [songbae.com](https://songbae.com/learning.html?card=songbae.com%20on%20my%20own%20domain) |
+| **Domain name** | The name people type in, like songbae.com. You rent it; you never really own it. In my notes I called it the "label on front door." | [songbae.com](https://songbae.com/learning.html?card=Making%20a%20website%20%28songbae.com%29) |
+| **DNS** | The directory that tells browsers which computer a name points to | [songbae.com](https://songbae.com/learning.html?card=Making%20a%20website%20%28songbae.com%29) |
+| **Hosting** | The computer where the website's files sit | [songbae.com](https://songbae.com/learning.html?card=Making%20a%20website%20%28songbae.com%29) |
 | **JSON** | A text file of data, set up so programs can read it | [Publishing data](https://songbae.com/learning.html?card=Publishing%20data%20%28fund%20portfolios%29) |
 | **API** | A way for one program to ask another for something | [Claude API](https://songbae.com/learning.html?card=Claude%20API%20%28comparing%20funds%29) |
 

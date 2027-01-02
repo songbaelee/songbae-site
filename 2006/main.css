@@ -1,0 +1,89 @@
+.headtext {
+	font-family: "Courier New", Courier, monospace;
+	font-size: 30px;
+	color: #5B9CD8;
+	font-weight: bold;
+}
+.introtext {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 13px;
+	color: #515151;
+}
+.bottom {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	color: #1040AF;
+}
+body {
+	margin: 0px;
+}
+.introtext a:hover {
+	color: #0066CC;
+	font-size: 13px;
+	font-family: Arial, Helvetica, sans-serif;
+	text-decoration: none;
+}
+a:link {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 13px;
+	color: #666666;
+	text-decoration: none;
+}
+.bodytext {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 13px;
+	color: #666666;
+}
+a:visited {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 13px;
+	color: #333333;
+	text-decoration: none;
+}
+a:hover {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 13px;
+	color: #003399;
+	text-decoration: none;
+}
+.subhead {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	color: #1040AF;
+}
+.introtext a:visited {
+	color: #999999;
+	font-size: 13px;
+	text-decoration: none;
+}
+.introtext a:link {
+	font-family: Arial, Helvetica, sans-serif;
+	color: #666666;
+	font-size: 13px;
+	text-decoration: none;
+}
+.introtext a:active {
+	font-size: 13px;
+	color: #3399CC;
+}
+.bottom a:link {
+	color: #1040AF;
+	text-decoration: none;
+	font-size: 10px;
+}
+.bottom a:hover {
+	font-size: 10px;
+	color: #666666;
+	text-decoration: none;
+}
+.bottom a:visited {
+	font-size: 10px;
+	color: #666666;
+	text-decoration: none;
+}
+.bodytext .subtitle {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	color: #1E4BA5;
+	font-weight: bold;
+}

@@ -6,7 +6,7 @@ Dec 2025 – Mar 2026 · Gemini, ChatGPT and Claude
 
 - **December 18 – 23:** I picked 10 funds from a report by ISF Advisors and started collecting what they share about the companies in their portfolios. Gemini wrote scripts for three of the websites that I ran using [Inspect](https://songbae.com/learning.html?card=Inspect%20%28the%20code%20behind%20websites%29).
 - **January 18:** I put two files on GitHub. One shows what each of the 10 funds discloses, and the other lists 190 companies. They're [JSON files](https://songbae.com/how.html?w=behind-a-website), with a spreadsheet version of each. Only six of the funds are in the second file.
-- **January 21:** The files had their own web address, on [songbae.com](https://songbae.com/learning.html?card=songbae.com%20on%20my%20own%20domain).
+- **January 21:** The files had their own web address, on [songbae.com](https://songbae.com/learning.html?card=Making%20a%20website%20%28songbae.com%29).
 - **February 3:** I started a series on LinkedIn. For [the first post](https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7424466227387060227), I asked three LLMs to put the 10 funds on a 2×2 chart. "Same prompt, same source report, three different answers."
 - **February 10 – 17:** I asked [how much funds should have to disclose](https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7426811008738066432) if they get donor money, then suggested [the minimum data they should share](https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7429397505332764672).
 - **February 24:** I [shared the files](https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7431863572969717760).
