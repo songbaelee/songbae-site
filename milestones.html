@@ -110,7 +110,7 @@ function draw(counts){
   s += `<path class="area" d="M${X(0)} ${Y(0)} ${vals.map((v,i)=>`L${X(i)} ${Y(v)}`).join(' ')} L${X(vals.length-1)} ${Y(0)} Z"/>`;
   s += `<polyline class="line" pathLength="1" points="${vals.map((v,i)=>`${X(i)},${Y(v)}`).join(' ')}"/>`;
   const fa = months.indexOf('2024-06'), fb = months.indexOf('2025-02');
-  if (fa >= 0 && fb > fa) s += `<text class="flat pop" style="animation-delay:1.2s" x="${(X(fa)+X(fb))/2 + 10}" y="${Y(vals[fa]) - 12}" text-anchor="middle">At USAID: just funny movie plots</text>`;
+  if (fa >= 0 && fb > fa) s += `<text class="flat pop" style="animation-delay:1.2s" x="${(X(fa)+X(fb))/2 + 10}" y="${Y(vals[fa]) - 12}" text-anchor="middle">At USAID</text>`;
   let callouts = '', dots = '';
   const pts = vals.map((v,i)=>[X(i),Y(v)]); const segs=[0];
   for (let i=1;i<pts.length;i++) segs.push(segs[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
