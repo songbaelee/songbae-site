@@ -1,6 +1,6 @@
 # Making a website (songbae.com)
 
-Mar 2026
+Mar 2026 · ChatGPT
 
 ## 20 years later
 
@@ -13,6 +13,7 @@ This is what songbae.com looked like in 2006. [It still works](https://songbae.c
 - **August 2013:** "I figured if I'm paying to keep it, it would be good to use it for something."
 - **October 2013:** She sent me the files from the old website.
 - **November 2013:** "I still can't decide what to do with the website."
-- **March 29, 2026:** I made a new one myself. I started at 2:18 PM and made the last change at 9:41 PM. It was a plain page with links to my fund data.
+- **January 20, 2026:** ChatGPT helped me set up Cloudflare, so I could use the name again. I started with an address for my fund data, data.songbae.com.
+- **March 28 – 29, 2026:** I made the new website myself, a plain page with links to my fund data. The page took an afternoon and evening. Getting the addresses to work took some back and forth: I switched which address went with which site four times that weekend.
 
 Want to know how domain names and hosting work? [Here's what's behind a website](https://songbae.com/how.html?w=behind-a-website).
