@@ -1,4 +1,4 @@
-# API key (live map)
+# Live map (US ag lenders)
 
 Dec 2025 · Gemini
 
