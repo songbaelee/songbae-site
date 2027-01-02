@@ -28,10 +28,6 @@ blockquote{margin:14px 0;padding:16px 20px;background:var(--band);border-left:4p
 blockquote p:first-of-type{margin-top:0}blockquote p:last-child{margin-bottom:0}
 pre{margin:14px 0;padding:16px 20px;background:var(--band);border-radius:8px;overflow-x:auto;font:14px/1.25 ui-monospace,Consolas,Menlo,monospace}
 .story img{display:block;width:100%;max-width:420px;height:auto;margin:16px 0;border:1px solid var(--rule);border-radius:8px}
-.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
-.pics figure{margin:0}
-.pics img{margin:0;height:220px;object-fit:contain;background:#fff;box-sizing:border-box}
-.pics figcaption{text-align:center;font-size:14px;margin-top:4px}
 .tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;line-height:1.45}th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule)}
 </style>
 </head>
@@ -65,9 +61,6 @@ function md(text) {
     // A picture on its own line: ![description](images/file)
     const pic = lines.length === 1 && lines[0].match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
     if (pic) { out.push(`<img src="${esc(pic[2])}" alt="${esc(pic[1])}">`); continue; }
-    // Several pictures on lines next to each other go side by side; the words before the colon are the caption
-    const pics = lines.map(l => l.match(/^!\[([^\]:]*):\s*([^\]]*)\]\(([^)\s]+)\)$/));
-    if (lines.length > 1 && pics.every(Boolean)) { out.push('<div class="pics">' + pics.map(m => `<figure><img src="${esc(m[3])}" alt="${esc(m[2])}"><figcaption>${esc(m[1])}</figcaption></figure>`).join('') + '</div>'); continue; }
     // A table: rows of | cells |, with a |---| line after the heading row
     if (lines.length > 2 && lines.every(l => l.startsWith('|')) && /^[|\s:-]+$/.test(lines[1])) {
       const row = (l, t) => '<tr>' + l.trim().slice(1, -1).split('|').map(c => `<${t}>${inline(c.trim())}</${t}>`).join('') + '</tr>';
