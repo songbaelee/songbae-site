@@ -22,7 +22,7 @@ Karen was entering loan data from Farm Credit's annual reports into a spreadshee
 
 ## Looking back
 
-It was a really interesting exercise, but I ran into basically the same issue as I did with [websites](https://songbae.com/learning.html?card=Publishing%20data%20%28fund%20portfolios%29). It seems like the kind of thing that's just better to hire a professional to do at this point.
+It was a really interesting exercise, but I ran into basically the same issue as I did with [websites](https://songbae.com/learning.html?card=Publishing%20data%20%28fund%20portfolios%29). It seems like the kind of thing that's just better to hire a professional to do at this point. I actually recommended hiring [Vula](https://vula.vc/), and talked to both Karen and Vula about it, but it never went anywhere.
 
 I remember being blown away the first time I used an LLM to read a PDF. Like jumping up from my desk and running to tell my wife. Seems so quaint now.
 
