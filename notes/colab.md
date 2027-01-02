@@ -6,7 +6,7 @@ Dec 2025 – Jan 2026 · Gemini
 
 Over the holidays, we were at the bookstore for my kids. While I waited for them, I flipped through [a book about LinkedIn](https://www.amazon.com/dp/1523514167) by [Omar Garriott](https://www.linkedin.com/in/ogarriott/) and Jeremy Schifeling that talked about finding a job that meets all your criteria. It also said that how much each one matters changes over your career.
 
-That made me wonder how mine had changed over the jobs I've had, and how I could show it. I ended up with a 30-second video of my 30-year career: three circles, for validation, technical and mission, that grow and shrink from one job to the next. [Here's the LinkedIn post](https://lnkd.in/p/ewiyPiTK).
+That made me wonder how mine had changed over the jobs I've had, and how I could show it. I ended up with a 30-second video of my 30-year career: three circles, for validation, technical and mission, that grow and shrink from one job to the next.
 
 ## How it works
 
