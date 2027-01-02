@@ -4,7 +4,7 @@ Jun 2025 · ChatGPT
 
 ## How I found it
 
-I was looking for a way to draw graphics for my report for Small Foundation. [The diagram on page 11](https://smallfoundation.ie/wp-content/uploads/2026/02/data-to-increase-capital-for-agri-smes-in-africa-1.pdf#page=11) is an example.
+I was looking for a way to draw graphics for [my report for Small Foundation](https://songbae.com/learning.html?card=200-page%20%E2%80%9Cfinal%E2%80%9D%20report). The diagram on page 11 of the published report is an example.
 
 **The other options ChatGPT gave me:**
 
