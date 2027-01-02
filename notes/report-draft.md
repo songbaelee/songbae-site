@@ -1,10 +1,10 @@
-# 200-page first draft of a report
+# 200-page “final” report
 
 Aug 2025 – Feb 2026 · ChatGPT
 
 ## How my writing with LLMs changed
 
-The 200-page draft was one stop along the way. How I use LLMs to write has kept changing, and it went differently for LinkedIn and for work.
+The 200-page report was one stop along the way. How I use LLMs to write has kept changing, and it went differently for LinkedIn and for work.
 
 ### LinkedIn posts
 
