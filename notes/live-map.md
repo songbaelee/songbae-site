@@ -1,4 +1,4 @@
-# GitHub (live map)
+# API key (live map)
 
 Dec 2025 · Gemini
 
