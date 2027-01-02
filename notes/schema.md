@@ -1,12 +1,12 @@
 # Creating a Schema (scoring reports)
 
-Nov – Dec 2025 · ChatGPT
+Oct – Dec 2025 · ChatGPT
 
 ## Scoring 48 reports
 
 I had to read a few reports for my interview with Convergence. Separately, someone asked me to review a draft report, and I wondered how it fit into the broader "report world."
 
-- **The schema:** I drafted [instructions](https://drive.google.com/file/d/1n-TCjNOc_YxHHyuGSa9g5YDvnIr2mpwR/view?usp=sharing) for giving each report two scores from 1 to 5: who it was written for, and how strong its evidence was. I ended up on version 1.9.14.
+- **The schema:** On October 21, 2025, I asked ChatGPT to "develop a framework that you can use as you review the reports." It came back with a schema, and I said, "I like your suggested structure." After that, I just kept saying what I wanted. [Version 1.9.14](https://drive.google.com/file/d/1n-TCjNOc_YxHHyuGSa9g5YDvnIr2mpwR/view?usp=sharing) is what we ended up with. It gives each report two scores from 1 to 5: who it was written for, and how strong its evidence was.
 - **The scoring:** I gave ChatGPT the schema and the reports, and it did the scoring and made the chart. I didn't read any of the reports myself for this.
 - **What else I learned:** JSON files, which store data in a way programs can read (Nic Rawhani introduced me to them), and "jitter," which separates dots that overlap.
 
@@ -20,4 +20,4 @@ My [FAQ](https://docs.google.com/document/d/1-Tzh1d6cBzHCqqVtNdIzW2uzYWIwBy6JiGu
 
 [Hedwig Siewertsen](https://www.linkedin.com/in/hedwig-siewertsen-70b25414/):
 
-> It made me think of a nice game to play with colleagues and peers during one of the upcoming boring Christmas or New Year events at work: which report corresponds to which number.
+> Too many fluffy, self congratulating reports but there are also insightful data driven research documents.
