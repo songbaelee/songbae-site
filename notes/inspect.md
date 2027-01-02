@@ -20,4 +20,6 @@ I wanted a list of the companies in different investment funds, with a descripti
 
 Inspect also has a tab called **Console**, where you can paste in code and run it on the page. I had an LLM write code that went through the page, collected the descriptions and put them in a table. Gemini called learning this "like finding a skeleton key for the web."
 
+I saved six of these scripts in my browser, two for each of three funds: one for the company information and one for the logos. I was hoping to use the same script on similar websites, but they were all too different.
+
 **Be careful with the Console:** never paste in code from a stranger, and don't use it on a site where you're logged in. The code can do anything you can do there.
