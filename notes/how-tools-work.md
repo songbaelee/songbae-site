@@ -1,6 +1,6 @@
 # How these tools work
 
-Plain explanations of some of the tools on my cards, with sources at the bottom.
+Plain explanations of some of the tools on my cards, with sources at the bottom. For domain names, hosting, JSON and APIs, see [What's behind a website](https://songbae.com/how.html?w=behind-a-website).
 
 ## Three places to run code an LLM wrote
 

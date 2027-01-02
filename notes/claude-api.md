@@ -2,10 +2,12 @@
 
 Mar 2026 · Claude
 
+New to APIs? [Here's what they are](https://songbae.com/how.html?w=behind-a-website).
+
 ## How it went
 
 - **March 25:** I started with a Python script on my own computer. It sent the name of a fund to Claude and saved the answer in a spreadsheet. I tried it on Acumen first, then had it go through a list of funds.
-- **March 26 – 28:** I made the web page with the chart and put it online. Later, I couldn't remember where: "where is the HTML file hosted? Ahhhh, saved html on Cloudflare"
+- **March 26 – 28:** I made the web page with the chart and put it online.
 - **March 30:** I shared it on LinkedIn.
 
 ## What it cost

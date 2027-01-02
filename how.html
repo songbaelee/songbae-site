@@ -76,7 +76,7 @@ function md(text) {
 }
 const w = new URLSearchParams(location.search).get('w') || '';
 const outEl = document.getElementById('out');
-if (w === 'how-tools-work') document.querySelector('.kicker').textContent = 'The tools behind the cards';
+if (w === 'how-tools-work' || w === 'behind-a-website') document.querySelector('.kicker').textContent = 'The tools behind the cards';
 const draft = '<p class="draft">Rough draft</p>';
 if (!/^[a-z0-9-]+$/.test(w)) outEl.innerHTML = draft + '<p>Pick a card on the <a href="learning.html">cards page</a> and follow its “More” link.</p>';
 else fetch('notes/' + w + '.md', {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
