@@ -20,7 +20,13 @@ Karen was entering loan data from Farm Credit's annual reports into a spreadshee
 | **Restructured loans** | $19.1 million | All three said $3.0 million, from a table for 2022 |
 | **Write-offs** | $4.5 million | Gemini and Claude said $5.6 million, without subtracting what was recovered. ChatGPT got the total but not the breakdown. |
 
-## The prompt that worked
+## Looking back
+
+It was a really interesting exercise, but I ran into basically the same issue as I did with [websites](https://songbae.com/learning.html?card=Publishing%20data%20%28fund%20portfolios%29). It seems like the kind of thing that's just better to hire a professional to do at this point.
+
+I remember being blown away the first time I used an LLM to read a PDF. Like jumping up from my desk and running to tell my wife. Seems so quaint now.
+
+## Appendix: the prompt that worked
 
 This is what I gave Gemini, with the lists put on one line to save space.
 
