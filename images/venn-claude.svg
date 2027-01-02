@@ -1,0 +1,8 @@
+<svg viewBox="30 80 340 310" width="400" height="365" xmlns="http://www.w3.org/2000/svg">
+  <rect x="30" y="80" width="340" height="310" fill="#fff"/><circle cx="150" cy="200" r="100" fill="rgba(255, 0, 0, 0.3)" stroke="red" stroke-width="2"/>
+  <circle cx="250" cy="200" r="100" fill="rgba(0, 0, 255, 0.3)" stroke="blue" stroke-width="2"/>
+  <circle cx="200" cy="270" r="100" fill="rgba(0, 255, 0, 0.3)" stroke="green" stroke-width="2"/>
+  <text x="120" y="150" font-size="16" font-weight="bold" fill="red">A</text>
+  <text x="270" y="150" font-size="16" font-weight="bold" fill="blue">B</text>
+  <text x="195" y="360" font-size="16" font-weight="bold" fill="green">C</text>
+</svg>

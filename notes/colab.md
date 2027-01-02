@@ -12,18 +12,11 @@ Over the holidays, we were at the bookstore for my kids. While I waited for them
 
 ## Why Gemini
 
-I gave the same prompt to three LLMs, asking for a simple Venn diagram, and Gemini came up with the best one. I'm guessing that's why I also went with Colab. This is what ChatGPT drew:
+I asked three LLMs, "How would you draw a simple three circle Venn diagram?" Gemini came up with the best one. I'm guessing that's why I also went with Colab.
 
-```
-        _________        _________
-       /         \      /         \
-      /     A     \____/     B     \
-      \           /    \           /
-       \_________/      \_________/
-              \            /
-               \__________/
-                   C
-```
+![Gemini: three neat overlapping circles labeled A, B and C](images/venn-gemini.png)
+![Claude: three overlapping circles with colored outlines, labeled A, B and C](images/venn-claude.svg)
+![ChatGPT: shapes made of slashes and lines that don't form circles](images/venn-chatgpt.png)
 
 ## How it works
 
