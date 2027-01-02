@@ -16,5 +16,3 @@ Jan – Feb 2024 · No AI
 When I showed someone the envelope, they shook their head and said I should look for some free software. I made the first version in Flourish in an afternoon, got some feedback, and refined it over the next couple of weeks. Then I [posted it on LinkedIn](https://www.linkedin.com/feed/update/urn:li:share:7160612430916558850):
 
 > This is not a paid endorsement but they have a free version and it's amazingly simple to use.
-
-In Flourish, I started from a template called Network graph. Now I can make something much more custom and flexible.
