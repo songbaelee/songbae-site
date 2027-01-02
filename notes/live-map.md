@@ -4,7 +4,7 @@ Dec 2025 · Gemini
 
 ## One night, start to finish
 
-I wanted a free map that updated itself from my Airtable data. Softr's free version couldn't do that, and Gemini and I went through other tools before I told it, "let's go step by step for DIY Web Map. I mainly want to do to learn new things."
+I wanted a free map that updated itself from my Airtable data. Softr's free version couldn't do that. Gemini and I also went through Glide, Google My Maps, No Code Map App, Mapsly and PamPam. Two of those were only free for a trial, and PamPam's free plan stopped at 30 places. Then Perplexity gave me instructions for making my own, and I told Gemini, "let's go step by step for DIY Web Map. I mainly want to do to learn new things."
 
 **December 19, 2025:**
 
