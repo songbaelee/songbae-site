@@ -16,4 +16,4 @@ I wanted a free map that updated itself from my Airtable data. Softr's free vers
 - **11:35 PM:** finished the filter by lender
 - **3:27 AM:** marked it "Final map layout and functionality complete"
 
-When the map first came up on my computer, I told Gemini "it worked and I'm not even really sure what I just did." Then I asked it to walk me through the code.
+When the map first came up on my computer, I told Gemini, "Holy shit, it worked and I'm not even really sure what I just did." Then I asked it to walk me through the code.
